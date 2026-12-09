@@ -1,0 +1,33 @@
+.detailRow,
+.payrollRow {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 2rem;
+  border-bottom: 1px solid #78d9d626;
+}
+
+.detailRow:first-child {
+  padding-top: 0;
+}
+
+.detailRow:last-child,
+.payrollRow:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 48rem) {
+  .detailRow,
+  .payrollRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+    padding-block: 3rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .detailRow,
+  .payrollRow {
+    gap: 4rem;
+  }
+}
