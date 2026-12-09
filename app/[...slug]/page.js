@@ -26,8 +26,6 @@ const paths=[
   ...Object.keys(services).map(x=>['services',x]),
   ...Object.keys(articles).map(x=>['blog',x])
 ];
-
-
 export function generateStaticParams(){return paths.map(slug=>({slug}));}
 export async function generateMetadata({params}){const {slug:[group,key]}=await params;return {title:group==='services'&&key?serviceLabels[key]:group==='blog'&&key?articles[key]?.[0]:pages[group]};}
 function Service({serviceKey}){
