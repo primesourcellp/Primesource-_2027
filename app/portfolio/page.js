@@ -9,6 +9,7 @@ const projects = [
     name: 'Galent Bioscience',
     category: 'Life Sciences',
     url: 'https://galentbioscience.com',
+    image: '/images/port-gelant.png',
     description:
       'Corporate website focused on bioscience solutions, company capabilities and digital presence.'
   },
@@ -16,6 +17,7 @@ const projects = [
     name: 'Voxel Haus Consultancy',
     category: 'Real Estate',
     url: 'https://voxelhausconsultancy.com',
+    image: '/images/port-voxelhaus.png',
     description:
       'Real estate marketing website showcasing floor plans, virtual staging and photo editing services.'
   },
@@ -23,6 +25,7 @@ const projects = [
     name: 'JKB Power Edge Academy',
     category: 'Education',
     url: 'https://jkbacademy.com',
+    image: '/images/port-jkb.png',
     description:
       'Online learning platform with technology, business and professional certification programs.'
   }
@@ -54,6 +57,20 @@ export default function PortfolioPage() {
               key={project.name}
               className="glass rounded-3xl p-8 border border-aqua/20 hover:border-gold transition"
             >
+              <img
+                src={project.image}
+                alt={`${project.name} logo`}
+                loading="lazy"
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  aspectRatio: '16 / 10',
+                  objectFit: 'cover',
+                  borderRadius: '1rem',
+                  marginBottom: '1.5rem'
+                }}
+              />
+
               <span className="text-aqua text-sm uppercase">
                 {project.category}
               </span>
