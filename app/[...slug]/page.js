@@ -11,21 +11,8 @@ import {serviceDescriptions} from '../service-descriptions';
 import {Frame,Hero,Section,Photo} from '../ui';
 import {JobBoard,Reviews,Enquiry} from '../interactive';
 
-const pages={
-  about:'About',
-  services:'Services',
-  career:'Career',
-  blog:'Blog',
-  portfolio:'Portfolio',
-  testimonial:'Testimonial',
-  contact:'Contact'
-};
-
-const paths=[
-  ...Object.keys(pages).map(x=>[x]),
-  ...Object.keys(services).map(x=>['services',x]),
-  ...Object.keys(articles).map(x=>['blog',x])
-];
+const pages={about:'About',services:'Services',career:'Career',blog:'Blog',testimonial:'Testimonial',contact:'Contact'};
+const paths=[...Object.keys(pages).map(x=>[x]),...Object.keys(services).map(x=>['services',x]),...Object.keys(articles).map(x=>['blog',x])];
 export function generateStaticParams(){return paths.map(slug=>({slug}));}
 export async function generateMetadata({params}){const {slug:[group,key]}=await params;return {title:group==='services'&&key?serviceLabels[key]:group==='blog'&&key?articles[key]?.[0]:pages[group]};}
 function Service({serviceKey}){
