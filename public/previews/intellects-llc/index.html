@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intellects</title>
+<meta name="description" content="Intellects: software development, digital marketing and HR consulting that move your business forward.">
+<style>
+  :root{
+    --violet:#4c1d95; --violet-2:#7c3aed; --ink:#0b0b12; --muted:#5b6475;
+    --bg:#f8f5fc; --bg-2:#f3eff9; --line:#e6ddf3; --footer:#2d0b5f; --soft:#ede5fb;
+    --grad:linear-gradient(135deg,#4c1d95 0%,#7c3aed 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1200px,92%);margin:0 auto}
+  section{padding:95px 0}
+  h1,h2,h3,h4{line-height:1.15;font-weight:800}
+  h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1rem}
+  h3{font-size:1.3rem;margin-bottom:.5rem}
+  .alt{background:var(--bg-2)}
+  .center{text-align:center}
+  .sub{color:var(--muted);font-size:1.08rem;max-width:720px}
+  .center .sub{margin:0 auto}
+  .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.8rem;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;font-size:.95rem;box-shadow:0 12px 30px rgba(124,58,237,.3);transition:.25s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(124,58,237,.4)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .nav img{height:48px;width:auto}
+  .menu{display:flex;align-items:center;gap:2rem;list-style:none;font-size:.92rem;font-weight:600;color:#374151}
+  .menu > li{position:relative}
+  .menu a:hover{color:var(--violet-2)}
+  .menu .home{color:var(--violet-2);border-bottom:2px solid var(--violet-2);padding-bottom:.3rem}
+  .dd > span{cursor:pointer}
+  .dd > span::after{content:" ⌄";font-size:.8rem}
+  .dd ul{display:none;position:absolute;top:100%;left:-1rem;min-width:220px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.6rem;box-shadow:0 18px 40px rgba(45,11,95,.12)}
+  .dd:hover ul,.dd:focus-within ul{display:block}
+  .dd ul a{display:block;padding:.55rem .8rem;border-radius:8px;font-weight:500}
+  .dd ul a:hover{background:var(--soft)}
+  .burger{display:none;background:none;border:0;font-size:1.6rem;color:var(--violet);cursor:pointer}
+
+  /* Hero */
+  .hero{padding:80px 0 100px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:90px;height:90px;border-radius:22px;background:#e3d6fb;top:60px;left:6%;transform:rotate(15deg);opacity:.8}
+  .hero::after{content:"";position:absolute;width:60px;height:60px;border-radius:50%;background:#fbd6dc;top:120px;right:30%;opacity:.7}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1}
+  .hero h1{font-size:clamp(2.6rem,5.5vw,3.75rem);margin-bottom:1.4rem}
+  .hero p{color:var(--muted);font-size:1.1rem;max-width:480px;margin-bottom:2.2rem}
+  .hero p b{color:var(--violet-2)}
+
+  /* Split blocks */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .split img{border-radius:24px;width:100%;object-fit:cover}
+  .split p{color:var(--muted);font-size:1.05rem;margin-bottom:1rem}
+  .lead-big{font-size:1.4rem !important;color:var(--violet) !important;font-weight:700}
+
+  /* Services */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:3.5rem}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+  .svc:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(76,29,149,.12)}
+  .svc img{width:100%;aspect-ratio:16/11;object-fit:cover;background:var(--soft)}
+  .svc .body{padding:1.7rem}
+  .svc p{color:var(--muted);font-size:.93rem}
+
+  /* Why */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3.2rem}
+  .why{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.8rem;transition:.3s}
+  .why:hover{border-color:var(--violet-2)}
+  .why .ic{width:48px;height:48px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:1.1rem}
+  .why p{color:var(--muted);font-size:.94rem}
+
+  /* Careers */
+  .careers{background:var(--grad);color:#fff}
+  .careers h2,.careers h3,.careers h4{color:#fff}
+  .careers .sub{color:#e0d7ff}
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin:3rem 0 2.5rem}
+  .perk{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:1.5rem}
+  .perk h4{font-size:1.05rem;margin-bottom:.4rem}
+  .perk p{color:#e0d7ff;font-size:.92rem}
+  .btn-white{background:#fff;color:var(--violet);box-shadow:none}
+
+  /* FAQ */
+  .faq-list{max-width:860px;margin:3rem auto 0;display:grid;gap:1rem}
+  details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.5rem}
+  summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.9rem;font-weight:700;font-size:1.02rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;font-size:1.4rem;color:var(--violet-2);transition:.2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin-top:.8rem;padding-left:2.4rem}
+
+  /* CTA */
+  .cta-box{background:var(--grad);border-radius:28px;padding:3.5rem 2rem;color:#fff;text-align:center}
+  .cta-box h3{font-size:clamp(1.8rem,3.5vw,2.5rem);color:#fff}
+  .cta-box p{color:#e0d7ff;margin:.6rem 0 2rem}
+
+  /* Footer */
+  footer{background:var(--footer);color:#c7bde0;padding:75px 0 28px}
+  .foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:2.2rem}
+  .foot img{height:52px;width:auto;margin-bottom:1rem}
+  .foot p,.foot li,.foot span{font-size:.9rem}
+  .foot .contact{display:grid;gap:.4rem;margin-top:1rem}
+  footer h4{color:#fff;font-size:1rem;margin-bottom:1rem}
+  footer ul{list-style:none;display:grid;gap:.5rem}
+  footer a:hover{color:#fff}
+  .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:3rem;padding-top:1.4rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.85rem}
+
+  .side{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:grid;gap:.6rem;z-index:60}
+  .side a{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--violet-2);display:grid;place-items:center;font-size:.75rem;font-weight:800;box-shadow:0 6px 18px rgba(45,11,95,.18)}
+
+  @media (max-width:1000px){
+    .menu{display:none}
+    .menu.open{display:flex;flex-direction:column;align-items:flex-start;position:absolute;top:78px;left:0;right:0;background:#fff;padding:1.4rem 4%;border-bottom:1px solid var(--line)}
+    .menu.open .dd ul{display:block;position:static;box-shadow:none;border:0;padding:.3rem 0 0}
+    .burger{display:block}
+    .hero-grid,.split{grid-template-columns:1fr}
+    .svc-grid,.why-grid,.perks{grid-template-columns:repeat(2,1fr)}
+    .foot{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:620px){
+    .svc-grid,.why-grid,.perks,.foot{grid-template-columns:1fr}
+    section{padding:70px 0}
+    .side{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home"><img src="https://intellectsllc.com/assets/logo2-UoA705EF.png" alt="Intellects Logo"></a>
+    <ul class="menu">
+      <li><a href="#home" class="home">Home</a></li>
+      <li class="dd"><span tabindex="0">Company</span>
+        <ul><li><a href="#about">About Us</a></li><li><a href="#why">Methodology</a></li><li><a href="#careers">Careers &amp; Culture</a></li><li><a href="#faq">Testimonials</a></li></ul>
+      </li>
+      <li class="dd"><span tabindex="0">Services</span>
+        <ul><li><a href="#services">Software Development</a></li><li><a href="#services">Digital Marketing</a></li><li><a href="#services">HR Consulting</a></li></ul>
+      </li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+    <button class="burger" aria-label="Open menu" onclick="document.querySelector('.menu').classList.toggle('open')">&#9776;</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <h1>Turning Ambitious Ideas into <span class="accent">Real-World Impact</span></h1>
+      <p>Welcome to <b>Intellects</b>, where technology, creativity, and strategy come together to move your business forward.</p>
+      <a href="#contact" class="btn">Schedule Your Free Consultation &rarr;</a>
+    </div>
+    <img src="https://intellectsllc.com/assets/abt-img-6P0EIZ8f.gif" alt="Team collaborating around a desk">
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="alt" id="about">
+  <div class="container split">
+    <img src="https://intellectsllc.com/assets/home_1-B6FOS1sU.jpg" alt="About Intellects">
+    <div>
+      <h2>About <span class="accent">Intellects</span></h2>
+      <p>Every successful company starts with a simple idea — and the right partner to make it happen.</p>
+      <p class="lead-big">At Intellects, we're that partner.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="center">
+      <h2>Our <span class="accent">Services</span></h2>
+      <p class="sub">At Intellects, every service is designed around one simple belief: when your technology, marketing, and people work together, growth becomes natural.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc"><img src="https://intellectsllc.com/assets/home2-BX7zP9IE.png" alt="Software Development"><div class="body"><h3>Software Development</h3><p>We build secure, scalable, and future-ready software that transforms ideas into powerful digital solutions. From web and mobile applications to enterprise systems, Intellects develops custom solutions tailored to your needs — ensuring seamless performance and real business impact.</p></div></div>
+      <div class="svc"><img src="https://intellectsllc.com/assets/home3-ArtpGx1V.png" alt="Digital Marketing"><div class="body"><h3>Digital Marketing</h3><p>Our marketing team at Intellects helps brands connect, convert, and grow through smart digital strategy. In the rapidly evolving digital landscape, standing out is crucial for success. Our digital marketing experts at Intellects create data-driven strategies that boost brand presence, engage your audience, and generate measurable results across all platforms — SEO, PPC, social media, and beyond.</p></div></div>
+      <div class="svc"><img src="https://intellectsllc.com/assets/home4-CuQK2jwX.jpg" alt="HR Consulting"><div class="body"><h3>HR Consulting</h3><p>People are the foundation of every great business. With Intellects, you gain strategic HR solutions that help you attract top talent, strengthen your workforce, and build a culture that drives performance and growth.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="alt" id="why">
+  <div class="container">
+    <div class="center">
+      <h2>Why Choose <span class="accent">Intellects</span></h2>
+      <p class="sub">Choosing a consulting partner is about trust, clarity, and results. Here's what sets Intellects apart.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why"><div class="ic">01</div><h3>All-in-One Expertise</h3><p>Technology, marketing, and HR under one roof.</p></div>
+      <div class="why"><div class="ic">02</div><h3>Tailored Solutions</h3><p>Every plan starts with your unique challenges.</p></div>
+      <div class="why"><div class="ic">03</div><h3>Collaborative Approach</h3><p>We work with you, not around you.</p></div>
+      <div class="why"><div class="ic">04</div><h3>Transparent Communication</h3><p>Honest timelines and clear progress.</p></div>
+      <div class="why"><div class="ic">05</div><h3>Long-Term Focus</h3><p>We're invested in your success, not just your launch.</p></div>
+      <div class="why"><div class="ic">06</div><h3>Proven Results</h3><p>Our clients see measurable improvements in efficiency, growth, and team morale.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section class="careers" id="careers">
+  <div class="container">
+    <div class="center">
+      <h2>Careers at Intellects</h2>
+      <h3>Grow Your Future with a Team That Values You</h3>
+      <p class="sub">At Intellects, we believe innovation starts with people who care about what they build. We're always searching for curious minds — developers, strategists, creatives, and consultants — who want to shape the future of IT consulting.</p>
+    </div>
+    <div class="perks">
+      <div class="perk"><h4>Professional Growth</h4><p>Continuous learning opportunities and career development programs</p></div>
+      <div class="perk"><h4>Innovative Projects</h4><p>Work on cutting-edge technology and challenging projects</p></div>
+      <div class="perk"><h4>Collaborative Culture</h4><p>Join a team that values creativity, diversity, and collaboration</p></div>
+      <div class="perk"><h4>Competitive Benefits</h4><p>Comprehensive benefits package and work-life balance</p></div>
+      <div class="perk"><h4>Impactful Work</h4><p>Make a real difference for clients and their businesses</p></div>
+      <div class="perk"><h4>Supportive Environment</h4><p>Mentorship, guidance, and support from experienced professionals</p></div>
+    </div>
+    <div class="center"><a href="#contact" class="btn btn-white">Explore Open Positions &rarr;</a></div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section>
+  <div class="container split">
+    <div>
+      <h2>Your Vision, Our <span class="accent">Engineering Expertise</span></h2>
+      <p>At Intellects, we believe that every vision deserves intelligent engineering.</p>
+      <p>Our team combines creativity with technical excellence to turn your ideas into scalable, high-performing solutions.</p>
+      <p class="lead-big">Your vision is our blueprint — and innovation is our craft.</p>
+    </div>
+    <img src="https://intellectsllc.com/assets/home5-Dg_LaezP.png" alt="Vision and Engineering">
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt" id="faq">
+  <div class="container">
+    <div class="center">
+      <h2>Frequently Asked <span class="accent">Questions</span></h2>
+      <p class="sub">Find answers to the most common questions about Intellects and our services.</p>
+    </div>
+    <div class="faq-list">
+      <details><summary>🎯 What services does Intellects provide?</summary><p>Intellects offers IT consulting services including Software Development, Digital Marketing, and HR Consulting — helping businesses grow smarter and perform better.</p></details>
+      <details><summary>✅ How does Intellects ensure quality in its projects?</summary><p>Every project follows our agile development methodology, with continuous testing, clear communication, and client feedback loops to maintain the highest quality standards.</p></details>
+      <details><summary>🏢 Which industries does Intellects work with?</summary><p>We work across technology, retail, healthcare, education, and finance industries — customizing every solution to fit each client's unique needs.</p></details>
+      <details><summary>⭐ Why should I choose Intellects for my business?</summary><p>We combine technical excellence, creative strategy, and transparent collaboration to deliver long-term results. At Intellects, we measure success by your satisfaction and growth.</p></details>
+      <details><summary>🚀 How can I start working with Intellects?</summary><p>Simply reach out to us through our contact form or email. Our consulting team will connect with you to understand your goals and craft a solution tailored to your business vision.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="container">
+    <div class="cta-box">
+      <h3>Ready to Transform Your Business?</h3>
+      <p>Let's create something extraordinary together. We're here to make it happen.</p>
+      <a href="mailto:contact@intellectsllc.com" class="btn btn-white">Start Your Project &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <img src="https://intellectsllc.com/assets/logo-CZGYaDBo.png" alt="Intellects Logo">
+        <p>Driving innovation through expert software, marketing, and HR consulting services worldwide.</p>
+        <div class="contact">
+          <a href="mailto:contact@intellectsllc.com">contact@intellectsllc.com</a>
+          <a href="tel:+19196991281">+1 (919) 699-1281</a>
+          <span>311 Melvin Jackson Drive, Cary NC 27519</span>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="#why">Methodology</a></li><li><a href="#careers">Careers &amp; Culture</a></li><li><a href="#faq">Testimonials</a></li></ul>
+      </div>
+      <div>
+        <h4>Software Development</h4>
+        <ul><li><a href="#services">Custom Software</a></li><li><a href="#services">Mobile App</a></li><li><a href="#services">Web Application</a></li><li><a href="#services">Web Development</a></li></ul>
+      </div>
+      <div>
+        <h4>Digital Marketing</h4>
+        <ul><li><a href="#services">SEO</a></li><li><a href="#services">SEM</a></li><li><a href="#services">SMM</a></li><li><a href="#services">Email Marketing</a></li><li><a href="#services">Content Writing</a></li></ul>
+      </div>
+      <div>
+        <h4>HR Consulting</h4>
+        <ul><li><a href="#services">Global Recruiter</a></li><li><a href="#services">Staff Services</a></li><li><a href="#services">Contract Staffing</a></li></ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; 2026 Intellects. All rights reserved.</span>
+      <span>Privacy Policy &nbsp;·&nbsp; Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+<div class="side">
+  <a href="https://www.linkedin.com/company/intellects" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+  <a href="https://wa.me/19196991281" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+  <a href="tel:+19196991281" aria-label="Call Us">&#9742;</a>
+</div>
+
+<script>
+  document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () =>
+    document.querySelector('.menu').classList.remove('open')));
+</script>
+</body>
+</html>

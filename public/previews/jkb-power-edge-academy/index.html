@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JKB Power Edge Academy | Online Learning</title>
+<meta name="description" content="Explore career-focused online learning with JKB Power Edge Academy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#7435a8; --purple-dark:#482064; --ink:#252031; --muted:#6b6478;
+    --bg:#fcfaff; --bg-2:#faf7fc; --soft:#f3e8ff; --line:#ece4f5; --footer:#200c32;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Poppins,sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1180px,92%);margin:0 auto}
+  section{padding:90px 0}
+  h1,h2,h3{line-height:1.2;font-weight:700}
+  h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:.8rem}
+  h3{font-size:1.15rem;font-weight:600;margin-bottom:.35rem}
+  .tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;letter-spacing:.14em;font-weight:600;color:var(--purple);text-transform:uppercase;margin-bottom:1rem}
+  .tag::before{content:"";width:18px;height:2px;background:var(--purple)}
+  .muted{color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:8px;font-weight:500;font-size:.92rem;transition:.25s;border:1px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--purple);color:#fff}
+  .btn-primary:hover{background:var(--purple-dark)}
+  .btn-light{background:#fff;color:var(--purple-dark);border-color:var(--line)}
+  .btn-light:hover{border-color:var(--purple)}
+  .accent{color:var(--purple)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:1rem}
+  .brand{display:flex;align-items:center;gap:.7rem}
+  .brand img{height:52px;width:auto}
+  .brand strong{display:block;font-size:1rem;line-height:1.2}
+  .brand small{font-size:.7rem;color:var(--muted)}
+  .menu{display:flex;gap:1.6rem;list-style:none;font-size:.9rem;font-weight:500}
+  .menu a:hover{color:var(--purple)}
+  .nav-cta{border:1px solid var(--line);border-radius:14px;padding:.6rem 1.1rem;font-size:.88rem;font-weight:500}
+  .nav-cta:hover{border-color:var(--purple);color:var(--purple)}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;font-size:1.2rem;color:var(--purple);cursor:pointer}
+
+  /* Hero */
+  .hero{background:
+      radial-gradient(80% 70% at 70% 20%,#f3e8ff 0%,transparent 55%),
+      radial-gradient(60% 50% at 15% 40%,#fdf2ff 0%,transparent 60%),var(--bg);
+    padding:70px 0 90px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.6rem);margin-bottom:1.1rem}
+  .hero p{font-size:1.05rem;color:var(--muted);max-width:460px;margin-bottom:2rem}
+  .hero .btns{display:flex;gap:1rem;flex-wrap:wrap}
+  .hero-img img{border-radius:24px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 30px 60px rgba(72,32,100,.15)}
+  .highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:3.5rem}
+  .hl{background:#fff;border-radius:16px;padding:1.5rem;display:flex;gap:1rem;box-shadow:0 10px 30px rgba(72,32,100,.07)}
+  .icon{flex:none;width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--purple);display:grid;place-items:center}
+  .icon svg{width:22px;height:22px}
+  .hl p{font-size:.9rem;color:var(--muted)}
+
+  /* Courses */
+  .courses{background:var(--bg-2)}
+  .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.8rem}
+  .head-row p{max-width:560px}
+  .link{color:var(--purple);font-weight:600;font-size:.92rem}
+  .link:hover{text-decoration:underline}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.7rem;transition:.25s}
+  .card:hover{transform:translateY(-5px);border-color:var(--purple);box-shadow:0 16px 36px rgba(72,32,100,.1)}
+  .card .icon{margin-bottom:1rem}
+  .card p{font-size:.9rem;color:var(--muted)}
+  .note{text-align:center;margin-top:2.2rem;color:var(--muted);font-size:.95rem}
+
+  /* Split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .split img{border-radius:24px;aspect-ratio:5/4;object-fit:cover;width:100%}
+  .checks{list-style:none;margin-top:1.6rem;display:grid;gap:.8rem}
+  .checks li{display:flex;gap:.8rem;align-items:center;font-weight:500}
+  .checks li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--purple);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+
+  /* Why */
+  .why{background:var(--bg-2);text-align:center}
+  .why .cards{margin-top:2.5rem;text-align:left}
+
+  /* About */
+  .founder{display:grid;grid-template-columns:280px 1fr;gap:2.5rem;align-items:center;margin-top:2.5rem;background:#fff;border:1px solid var(--line);border-radius:20px;padding:2rem}
+  .founder img{border-radius:16px;width:100%;aspect-ratio:1;object-fit:cover;background:var(--soft)}
+  .founder p{color:var(--muted);margin-bottom:.8rem}
+
+  /* FAQ */
+  .faq{background:var(--bg-2)}
+  .faq-list{max-width:820px;margin:2.5rem auto 0;display:grid;gap:1rem}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.4rem}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"⌄";color:var(--purple);transition:.2s}
+  details[open] summary::after{transform:rotate(180deg)}
+  details p{margin-top:.8rem;color:var(--muted);font-size:.94rem}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:start}
+  form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:2rem;box-shadow:0 20px 50px rgba(72,32,100,.08)}
+  form h3{margin-bottom:1.2rem}
+  .field{display:grid;gap:.35rem;margin-bottom:1rem}
+  label{font-size:.85rem;font-weight:500}
+  input,select{font-family:inherit;font-size:.95rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--soft);border-color:var(--purple)}
+  form .btn{width:100%;justify-content:center;margin-top:.4rem}
+
+  /* Footer */
+  footer{background:radial-gradient(at 15% 0,#36134b,transparent 80%),var(--footer);color:#cfc3dc;padding:70px 0 26px}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:2.5rem}
+  .foot img{height:70px;width:auto;margin-bottom:1rem}
+  footer h2{font-size:1rem;color:#fff;margin-bottom:1rem}
+  footer ul{list-style:none;display:grid;gap:.5rem;font-size:.9rem}
+  footer a:hover{color:#fff}
+  .foot p{font-size:.9rem}
+  .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:3rem;padding-top:1.4rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.82rem}
+
+  /* Floating buttons */
+  .float{position:fixed;right:20px;bottom:20px;display:grid;gap:.7rem;z-index:60}
+  .float a{display:flex;align-items:center;gap:.4rem;padding:.65rem 1.1rem;border-radius:50px;color:#fff;font-size:.85rem;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+  .float .call{background:var(--purple)}
+  .float .wa{background:#25d366}
+
+  @media (max-width:980px){
+    .menu,.nav-cta{display:none}
+    .burger{display:block}
+    .menu.open{display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:#fff;padding:1.4rem 4%;border-bottom:1px solid var(--line)}
+    .hero-grid,.split,.contact-grid,.founder{grid-template-columns:1fr}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .foot{grid-template-columns:1fr 1fr}
+    .founder img{max-width:260px}
+  }
+  @media (max-width:640px){
+    .highlights,.cards,.foot{grid-template-columns:1fr}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="brand">
+      <img src="https://jkbacademy.com/images/jkb-logo.png" alt="JKB">
+      <span><strong>JKB Power Edge Academy</strong><small>Learn Today, Lead Tomorrow</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#courses">Our Courses</a></li>
+      <li><a href="#courses">Corporate Training</a></li>
+      <li><a href="#why">Why JKB</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Talk to an Advisor</a>
+    <button class="burger" aria-label="Open menu" onclick="document.querySelector('.menu').classList.toggle('open')">&#9776;</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="tag">Online Learning</span>
+        <h1>Build Skills That Shape <span class="accent">Your Future.</span></h1>
+        <p>Explore career-focused online learning with JKB Power Edge Academy.</p>
+        <div class="btns">
+          <a href="#courses" class="btn btn-primary">Explore Courses &rarr;</a>
+          <a href="#contact" class="btn btn-light">Talk to an Advisor</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://jkbacademy.com/images/hero-learners.webp" alt="Two learners exploring online courses together on a laptop">
+      </div>
+    </div>
+    <div class="highlights">
+      <div class="hl">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></span>
+        <div><h3>Online Learning</h3><p>Attend high-quality classes from anywhere, at your convenience.</p></div>
+      </div>
+      <div class="hl">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <div><h3>Career Focus</h3><p>Build job-ready skills for today’s opportunities.</p></div>
+      </div>
+      <div class="hl">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <div><h3>Local Guidance</h3><p>Get friendly guidance and support from our dedicated team.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+  <div class="container">
+    <div class="head-row">
+      <div>
+        <span class="tag">Our Courses</span>
+        <h2>Explore Our Course Categories</h2>
+        <p class="muted">Choose from a wide range of online courses designed to build in-demand skills and support your career goals.</p>
+      </div>
+      <a href="#contact" class="link">View all courses &rarr;</a>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></span><h3>Technology &amp; IT</h3><p>Build core and advanced tech skills for modern careers.</p></div>
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span><h3>Business &amp; Management</h3><p>Learn practical business and management concepts.</p></div>
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Finance &amp; Accounting</h3><p>Gain in-demand skills in accounting, finance, and related tools.</p></div>
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Language &amp; Communication</h3><p>Improve your communication and language proficiency for career growth.</p></div>
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span><h3>Professional Certifications</h3><p>Prepare for industry-recognized certifications through focused training.</p></div>
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9z"/></svg></span><h3>Specialized Programs</h3><p>Explore curated programs in emerging and high-demand areas.</p></div>
+    </div>
+    <p class="note">Explore a course category and take the next step with JKB.</p>
+  </div>
+</section>
+
+<!-- LEARN ONLINE -->
+<section>
+  <div class="container split">
+    <img src="https://jkbacademy.com/images/learner-study.webp" alt="A learner studying online with her laptop">
+    <div>
+      <h2>Learn online. <span class="accent">Grow with confidence.</span></h2>
+      <p class="muted">Get the right skills, practical learning, and continuous support to move forward in your career — all through our online classes.</p>
+      <ul class="checks">
+        <li>Learn from anywhere, on your schedule</li>
+        <li>Gain practical, career-relevant skills</li>
+        <li>Get guidance from our support team</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="container">
+    <span class="tag">Why Choose JKB?</span>
+    <h2>Why choose JKB?</h2>
+    <div class="cards">
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Flexible Learning</h3><p>Learn at a time that works for you with our fully online classes.</p></div>
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><h3>Course Guidance</h3><p>Get help to choose the right course based on your goals.</p></div>
+      <div class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span><h3>Dedicated Support</h3><p>Enjoy personal guidance and ongoing support from our team.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <span class="tag">About Us</span>
+    <h2>Meet JKB Power Edge Academy</h2>
+    <p class="muted" style="max-width:760px">JKB Power Edge Academy is an online education academy focused on helping learners build practical, career-focused skills through high-quality online training.</p>
+    <div class="founder">
+      <img src="https://jkbacademy.com/images/bharathi.png" alt="Mrs. Bharathi, Founder of JKB Power Edge Academy">
+      <div>
+        <h3>Led by Mrs. Bharathi</h3>
+        <p>The academy is led by Mrs. Bharathi, who is passionate about empowering learners with the right skills, guidance, and confidence to grow in their careers.</p>
+        <p>With a learner-first approach, JKB Power Edge Academy brings quality online learning and personal support to learners everywhere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container" style="text-align:center">
+    <span class="tag">FAQ</span>
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list" style="text-align:left">
+      <details><summary>Is JKB Power Edge Academy only online?</summary><p>Yes. JKB currently facilitates online learning only. Contact the team to confirm the delivery mode of your chosen program.</p></details>
+      <details><summary>How are the course fees?</summary><p>Contact our team for the current fees, schedules, and payment process for the program you are interested in.</p></details>
+      <details><summary>Do you provide certificates after completing a course?</summary><p>Certification depends on the program. The certificate issuer and requirements will be confirmed before enrollment.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container contact-grid">
+    <div>
+      <h2>Ready to Take the <span class="accent">Next Step?</span></h2>
+      <p class="muted">Tell us a little about your interest and our team will get in touch with guidance on the right course for you.</p>
+      <ul class="checks">
+        <li>Online support</li>
+        <li><a href="tel:+918122202887">+91 8122202887</a></li>
+        <li><a href="https://wa.me/917401166813" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+      </ul>
+    </div>
+    <!-- Preview form: it does not send anything -->
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you! (preview only)'">
+      <h3>Request course guidance</h3>
+      <div class="field"><label for="n">Full name</label><input id="n" type="text" placeholder="Your name"></div>
+      <div class="field"><label for="e">Email address</label><input id="e" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="p">Phone / WhatsApp</label><input id="p" type="tel" placeholder="+91"></div>
+      <div class="field"><label for="c">Course of interest</label>
+        <select id="c">
+          <option>Select a course category</option><option>Technology &amp; IT</option><option>Business &amp; Management</option>
+          <option>Finance &amp; Accounting</option><option>Language &amp; Communication</option>
+          <option>Professional Certifications</option><option>Specialized Programs</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Request Course Guidance</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <img src="https://jkbacademy.com/images/jkb-logo-clear.png" alt="JKB Power Edge Academy">
+        <p>An online education academy helping learners build practical, career-focused skills through quality online training.</p>
+      </div>
+      <div>
+        <h2>Quick Links</h2>
+        <ul><li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#courses">Our Courses</a></li><li><a href="#courses">Corporate Training</a></li><li><a href="#why">Why JKB</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h2>Course Categories</h2>
+        <ul><li><a href="#courses">Technology &amp; IT</a></li><li><a href="#courses">Business &amp; Management</a></li><li><a href="#courses">Finance &amp; Accounting</a></li><li><a href="#courses">Language &amp; Communication</a></li><li><a href="#courses">Professional Certifications</a></li><li><a href="#courses">Specialized Programs</a></li></ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul><li>Online Support</li><li><a href="tel:+918122202887">+91 8122202887</a></li><li><a href="https://wa.me/917401166813" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#contact">Contact our team</a></li></ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; 2026 JKB Power Edge Academy. All rights reserved.</span>
+      <span>Privacy Policy | Terms of Use</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float">
+  <a class="call" href="tel:+918122202887">&#9742; Call</a>
+  <a class="wa" href="https://wa.me/917401166813" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+  document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () =>
+    document.querySelector('.menu').classList.remove('open')));
+</script>
+</body>
+</html>

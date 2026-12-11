@@ -1,45 +1,15 @@
-import { Frame } from '../ui';
 
-const projects = [
-  {
-    title: 'Galent Bioscience',
-    category: 'Life Sciences',
-    website: 'https://galentbioscience.com',
-    image: '/images/port-gelant1.png',
-    description:
-      'Corporate website focused on bioscience solutions and digital presence.'
-  },
-  {
-    title: 'Voxel Haus Consultancy',
-    category: 'Real Estate',
-    website: 'https://voxelhausconsultancy.com',
-    image: '/images/port-voxelhaus1.png',
-    description:
-      'Real estate marketing and visualization platform.'
-  },
-  {
-    title: 'JKB Power Edge Academy',
-    category: 'Education',
-    website: 'https://jkbacademy.com',
-    image: '/images/port-jkb1.png',
-    description:
-      'Online learning and certification platform.'
-  },
-  {
-    title: 'Intellects LLC',
-    category: 'Technology & AI Solutions',
-    website: 'https://intellectsllc.com',
-    image: '/images/port-intellects1.png',
-    description:
-      'AI, cloud, cybersecurity and technology solutions platform.'
-  }
-];
+import Link from 'next/link';
+import { Frame } from '../ui';
+import { projects } from './projects';
+
+export const metadata = {
+  title: 'Portfolio'
+};
 
 export default function PortfolioPage() {
   return (
     <Frame active="Portfolio">
-
-      {/* LAYOUT STYLES */}
 
       <style>{`
         .pf-wrap {
@@ -51,6 +21,14 @@ export default function PortfolioPage() {
           display: grid;
           gap: 32px;
           grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .pf-card {
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+          text-decoration: none;
+          cursor: pointer;
         }
 
         .pf-image {
@@ -72,15 +50,19 @@ export default function PortfolioPage() {
         }
 
         @media (max-width: 800px) {
-          .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .pf-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
         }
 
         @media (max-width: 560px) {
-          .pf-grid { grid-template-columns: 1fr; }
+          .pf-grid {
+            grid-template-columns: 1fr;
+          }
         }
       `}</style>
 
-      {/* HERO */}
+      {/* HERO SECTION */}
 
       <section
         className="py-24"
@@ -116,100 +98,106 @@ export default function PortfolioPage() {
 
       <section
         className="py-20"
-        style={{
-          background: '#081829'
-        }}
+        style={{ background: '#081829' }}
       >
         <div className="shell pf-wrap">
 
           <div className="pf-grid">
 
-            {projects.map((project) => (
-              <a
-                key={project.title}
-                href={project.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="
-                  pf-card
-                  overflow-hidden
-                  rounded-[24px]
-                  border
-                  border-white/10
-                  bg-[#0d1b2d]
-                  flex
-                  flex-col
-                  h-full
-                  transition-all
-                  duration-300
-                  hover:-translate-y-2
-                  hover:border-[#d6ae5b]
-                  hover:shadow-[0_20px_50px_rgba(0,0,0,0.35)]
-                "
-              >
+            {projects.map((project) => {
 
-                {/* IMAGE */}
+              // IMPORTANT:
+              // This is always the LOCAL portfolio URL.
+              // Never use project.website for card navigation.
 
-                <div className="pf-image">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                  />
-                </div>
+              const projectUrl =
+                `/portfolio/${project.slug}/`;
 
-                {/* CONTENT */}
+              return (
+                <Link
+                  key={project.slug}
+                  href={projectUrl}
+                  prefetch={false}
+                  className="
+                    pf-card
+                    overflow-hidden
+                    rounded-[24px]
+                    border
+                    border-white/10
+                    bg-[#0d1b2d]
+                    flex
+                    flex-col
+                    h-full
+                    transition-all
+                    duration-300
+                    hover:-translate-y-2
+                    hover:border-[#d6ae5b]
+                    hover:shadow-[0_20px_50px_rgba(0,0,0,0.35)]
+                  "
+                >
 
-                <div className="p-6 flex flex-col flex-1">
+                  {/* IMAGE */}
 
-                  <div className="flex items-center justify-between">
+                  <div className="pf-image">
 
-                    <span
-                      className="uppercase text-[11px] tracking-[3px]"
-                      style={{
-                        color: '#4deeea'
-                      }}
-                    >
-                      {project.category}
-                    </span>
-
-                    <span
-                      className="px-3 py-1 rounded-full text-[10px]"
-                      style={{
-                        background: 'rgba(77,238,234,.12)',
-                        color: '#4deeea'
-                      }}
-                    >
-                      COMPLETED
-                    </span>
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                    />
 
                   </div>
 
-                  <h2
-                    className="mt-4 text-3xl"
-                    style={{
-                      fontWeight: 400
-                    }}
-                  >
-                    {project.title}
-                  </h2>
+                  {/* CONTENT */}
 
-                  <p className="mt-4 text-soft leading-7 flex-1">
-                    {project.description}
-                  </p>
+                  <div className="p-6 flex flex-col flex-1">
 
-                  <div
-                    className="mt-6 font-semibold"
-                    style={{
-                      color: '#d6ae5b'
-                    }}
-                  >
-                    View Details →
+                    <div className="flex items-center justify-between">
+
+                      <span
+                        className="uppercase text-[11px] tracking-[3px]"
+                        style={{ color: '#4deeea' }}
+                      >
+                        {project.category}
+                      </span>
+
+                      <span
+                        className="px-3 py-1 rounded-full text-[10px]"
+                        style={{
+                          background: 'rgba(77,238,234,.12)',
+                          color: '#4deeea'
+                        }}
+                      >
+                        {project.status.toUpperCase()}
+                      </span>
+
+                    </div>
+
+                    <h2
+                      className="mt-4 text-3xl"
+                      style={{ fontWeight: 400 }}
+                    >
+                      {project.title}
+                    </h2>
+
+                    <p className="mt-4 text-soft leading-7 flex-1">
+                      {project.description}
+                    </p>
+
+                    {/* VIEW DETAILS */}
+
+                    <div
+                      className="mt-6 font-semibold"
+                      style={{ color: '#d6ae5b' }}
+                    >
+                      View Details →
+                    </div>
+
                   </div>
 
-                </div>
+                </Link>
+              );
 
-              </a>
-            ))}
+            })}
 
           </div>
 
