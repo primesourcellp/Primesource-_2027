@@ -1,110 +1,221 @@
 import { Frame } from '../ui';
 
-export const metadata = {
-  title: 'Portfolio'
-};
-
 const projects = [
   {
-    name: 'Galent Bioscience',
+    title: 'Galent Bioscience',
     category: 'Life Sciences',
-    url: 'https://galentbioscience.com',
-    image: '/images/port-gelant.png',
+    website: 'https://galentbioscience.com',
+    image: '/images/port-gelant1.png',
     description:
-      'Corporate website focused on bioscience solutions, company capabilities and digital presence.'
+      'Corporate website focused on bioscience solutions and digital presence.'
   },
   {
-    name: 'Voxel Haus Consultancy',
+    title: 'Voxel Haus Consultancy',
     category: 'Real Estate',
-    url: 'https://voxelhausconsultancy.com',
-    image: '/images/port-voxelhaus.png',
+    website: 'https://voxelhausconsultancy.com',
+    image: '/images/port-voxelhaus1.png',
     description:
-      'Real estate marketing website showcasing floor plans, virtual staging and photo editing services.'
+      'Real estate marketing and visualization platform.'
   },
   {
-    name: 'JKB Power Edge Academy',
+    title: 'JKB Power Edge Academy',
     category: 'Education',
-    url: 'https://jkbacademy.com',
-    image: '/images/port-jkb.png',
+    website: 'https://jkbacademy.com',
+    image: '/images/port-jkb1.png',
     description:
-      'Online learning platform with technology, business and professional certification programs.'
-    
-},
-{
-  name: 'Intellects',
-  category: 'Technology & AI Solutions',
-  url: 'https://intellectsllc.com/',
-  image: '/images/port-intellects.png',
-  description:
-    'Technology and AI solutions platform delivering software engineering, cloud services, cybersecurity, language intelligence, and mission support capabilities.'
-}
+      'Online learning and certification platform.'
+  },
+  {
+    title: 'Intellects LLC',
+    category: 'Technology & AI Solutions',
+    website: 'https://intellectsllc.com',
+    image: '/images/port-intellects1.png',
+    description:
+      'AI, cloud, cybersecurity and technology solutions platform.'
+  }
 ];
 
 export default function PortfolioPage() {
   return (
     <Frame active="Portfolio">
-      <section className="shell py-24">
-        <div className="max-w-4xl">
-          <p className="text-gold font-semibold uppercase tracking-widest mb-3">
-            Our Portfolio
-          </p>
 
-          <h1 className="h1 mb-6">
-            Websites we have successfully delivered
+      {/* LAYOUT STYLES */}
+
+      <style>{`
+        .pf-wrap {
+          max-width: 1200px;
+          margin: 0 auto;
+        }
+
+        .pf-grid {
+          display: grid;
+          gap: 32px;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .pf-image {
+          width: 100%;
+          aspect-ratio: 14 / 9;
+          overflow: hidden;
+        }
+
+        .pf-image img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.5s ease;
+        }
+
+        .pf-card:hover .pf-image img {
+          transform: scale(1.05);
+        }
+
+        @media (max-width: 800px) {
+          .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 560px) {
+          .pf-grid { grid-template-columns: 1fr; }
+        }
+      `}</style>
+
+      {/* HERO */}
+
+      <section
+        className="py-24"
+        style={{
+          background:
+            'linear-gradient(180deg,#061221 0%,#081829 100%)'
+        }}
+      >
+        <div className="shell pf-wrap">
+
+          <span className="text-gold uppercase tracking-[5px] text-sm">
+            Projects
+          </span>
+
+          <h1
+            className="mt-5 text-6xl lg:text-7xl"
+            style={{ fontWeight: 300 }}
+          >
+            Work Across Industries
+            <br />
+            and Digital Experiences
           </h1>
 
-          <p className="text-soft text-lg mb-12">
-            Explore some of the digital experiences designed and developed
-            by PrimeSource Consulting LLP.
+          <p className="mt-6 max-w-3xl text-soft text-lg leading-8">
+            Explore websites and digital solutions designed
+            and developed by PrimeSource Consulting LLP.
           </p>
-        </div>
-
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-
-          {projects.map((project) => (
-            <div
-              key={project.name}
-              className="glass rounded-3xl p-8 border border-aqua/20 hover:border-gold transition"
-            >
-              <img
-                src={project.image}
-                alt={`${project.name} logo`}
-                loading="lazy"
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  aspectRatio: '16 / 10',
-                  objectFit: 'cover',
-                  borderRadius: '1rem',
-                  marginBottom: '1.5rem'
-                }}
-              />
-
-              <span className="text-aqua text-sm uppercase">
-                {project.category}
-              </span>
-
-              <h2 className="text-2xl font-bold mt-3 mb-4">
-                {project.name}
-              </h2>
-
-              <p className="text-soft mb-6">
-                {project.description}
-              </p>
-
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="button"
-              >
-                Visit Website
-              </a>
-            </div>
-          ))}
 
         </div>
       </section>
+
+      {/* PROJECT GRID */}
+
+      <section
+        className="py-20"
+        style={{
+          background: '#081829'
+        }}
+      >
+        <div className="shell pf-wrap">
+
+          <div className="pf-grid">
+
+            {projects.map((project) => (
+              <a
+                key={project.title}
+                href={project.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  pf-card
+                  overflow-hidden
+                  rounded-[24px]
+                  border
+                  border-white/10
+                  bg-[#0d1b2d]
+                  flex
+                  flex-col
+                  h-full
+                  transition-all
+                  duration-300
+                  hover:-translate-y-2
+                  hover:border-[#d6ae5b]
+                  hover:shadow-[0_20px_50px_rgba(0,0,0,0.35)]
+                "
+              >
+
+                {/* IMAGE */}
+
+                <div className="pf-image">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                  />
+                </div>
+
+                {/* CONTENT */}
+
+                <div className="p-6 flex flex-col flex-1">
+
+                  <div className="flex items-center justify-between">
+
+                    <span
+                      className="uppercase text-[11px] tracking-[3px]"
+                      style={{
+                        color: '#4deeea'
+                      }}
+                    >
+                      {project.category}
+                    </span>
+
+                    <span
+                      className="px-3 py-1 rounded-full text-[10px]"
+                      style={{
+                        background: 'rgba(77,238,234,.12)',
+                        color: '#4deeea'
+                      }}
+                    >
+                      COMPLETED
+                    </span>
+
+                  </div>
+
+                  <h2
+                    className="mt-4 text-3xl"
+                    style={{
+                      fontWeight: 400
+                    }}
+                  >
+                    {project.title}
+                  </h2>
+
+                  <p className="mt-4 text-soft leading-7 flex-1">
+                    {project.description}
+                  </p>
+
+                  <div
+                    className="mt-6 font-semibold"
+                    style={{
+                      color: '#d6ae5b'
+                    }}
+                  >
+                    View Details →
+                  </div>
+
+                </div>
+
+              </a>
+            ))}
+
+          </div>
+
+        </div>
+      </section>
+
     </Frame>
   );
 }
