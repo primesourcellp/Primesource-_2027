@@ -28,7 +28,16 @@ const projects = [
     image: '/images/port-jkb.png',
     description:
       'Online learning platform with technology, business and professional certification programs.'
-  }
+    
+},
+{
+  name: 'Intellects',
+  category: 'Technology & AI Solutions',
+  url: 'https://intellectsllc.com/',
+  image: '/images/port-intellects.png',
+  description:
+    'Technology and AI solutions platform delivering software engineering, cloud services, cybersecurity, language intelligence, and mission support capabilities.'
+}
 ];
 
 export default function PortfolioPage() {
