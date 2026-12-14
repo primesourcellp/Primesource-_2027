@@ -1,4 +1,3 @@
-
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Frame } from '../../ui';
@@ -51,14 +50,18 @@ export default async function ProjectDetailPage({ params }) {
     notFound();
   }
 
-  const host = new URL(project.website).hostname.replace('www.', '');
+  const host = new URL(project.website)
+    .hostname
+    .replace(/^www\./, '');
 
   return (
     <Frame active="Portfolio">
 
       <style>{`
 
-        /* MAIN THEME */
+        /* =====================================
+           MAIN THEME
+        ===================================== */
 
         .pd {
           --bg: #081829;
@@ -66,7 +69,7 @@ export default async function ProjectDetailPage({ params }) {
           --card: #0d1b2d;
           --border: rgba(255,255,255,0.10);
           --text: #ffffff;
-          --muted: #94a3b8;
+          --muted: #cbd5e1;
           --accent: #4deeea;
           --gold: #d6ae5b;
 
@@ -78,6 +81,10 @@ export default async function ProjectDetailPage({ params }) {
         .pd * {
           box-sizing: border-box;
         }
+
+        /* =====================================
+           MAIN CONTAINER
+        ===================================== */
 
         .pd-wrap {
           width: 100%;
@@ -95,55 +102,64 @@ export default async function ProjectDetailPage({ params }) {
           background: var(--bg-alt);
         }
 
-        /* HEADINGS */
+        /* =====================================
+           HEADINGS
+        ===================================== */
 
         .pd-label {
-          font-size: 11px;
+          font-size: 13px;
+          font-weight: 600;
           letter-spacing: 3px;
           text-transform: uppercase;
           color: var(--accent);
-          margin-bottom: 10px;
+          margin-bottom: 14px;
         }
 
         .pd-h2 {
-          font-size: 28px;
-          font-weight: 400;
-          margin-bottom: 28px;
+          font-size: 38px;
+          font-weight: 500;
+          margin-bottom: 32px;
           color: #ffffff;
+          line-height: 1.3;
         }
 
         .pd-back {
           color: var(--muted);
-          font-size: 14px;
+          font-size: 16px;
           text-decoration: none;
-          transition: color .3s ease;
+          transition: color 0.3s ease;
         }
 
         .pd-back:hover {
           color: var(--gold);
         }
 
-        /* PROJECT HEADER */
+        /* =====================================
+           PROJECT HEADER
+        ===================================== */
 
         .pd-top {
           display: grid;
           gap: 48px;
           align-items: start;
-          grid-template-columns: minmax(0, 1.8fr) minmax(300px, 0.8fr);
+          grid-template-columns:
+            minmax(0, 1.8fr)
+            minmax(300px, 0.8fr);
           margin-top: 28px;
-          }
+        }
 
         .pd-tags {
           display: flex;
-          gap: 8px;
+          gap: 10px;
           flex-wrap: wrap;
         }
 
         .pd-tag {
-          font-size: 10px;
+          font-size: 12px;
+          font-weight: 600;
           letter-spacing: 2px;
           text-transform: uppercase;
-          padding: 6px 12px;
+          padding: 8px 14px;
           border-radius: 999px;
           background: rgba(77,238,234,0.12);
           color: var(--accent);
@@ -151,36 +167,40 @@ export default async function ProjectDetailPage({ params }) {
 
         .pd-title {
           font-size: 48px;
-          font-weight: 300;
-          margin: 18px 0 14px;
-          line-height: 1.1;
+          font-weight: 400;
+          margin: 22px 0 18px;
+          line-height: 1.15;
           color: #ffffff;
         }
 
         .pd-short {
           color: var(--muted);
-          font-size: 16px;
+          font-size: 19px;
           line-height: 1.8;
-          max-width: 560px;
+          max-width: 750px;
         }
 
-        /* BUTTONS */
+        /* =====================================
+           BUTTONS
+        ===================================== */
 
         .pd-actions {
           display: flex;
-          gap: 12px;
-          margin-top: 26px;
+          gap: 14px;
+          margin-top: 30px;
           flex-wrap: wrap;
         }
 
         .pd-btn {
-          display: inline-block;
-          padding: 12px 26px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 14px 28px;
           border-radius: 10px;
           font-weight: 600;
-          font-size: 14px;
+          font-size: 16px;
           text-decoration: none;
-          transition: all .3s ease;
+          transition: all 0.3s ease;
         }
 
         .pd-btn.primary {
@@ -203,56 +223,71 @@ export default async function ProjectDetailPage({ params }) {
           color: var(--gold);
         }
 
-        /* PROJECT INFORMATION */
+        /* =====================================
+           PROJECT INFORMATION & CARDS
+        ===================================== */
 
         .pd-card {
           background: var(--card);
           border: 1px solid var(--border);
           border-radius: 16px;
-          padding: 24px;
-          transition: all .3s ease;
+          padding: 30px;
+          min-width: 0;
+          transition: all 0.3s ease;
         }
 
         .pd-card:hover {
-          border-color: rgba(77,238,234,.35);
+          border-color: rgba(77,238,234,0.35);
           transform: translateY(-3px);
         }
 
         .pd-card h3 {
-          font-size: 17px;
-          font-weight: 500;
-          margin-bottom: 10px;
+          font-size: 24px;
+          font-weight: 600;
+          margin-bottom: 16px;
           color: #ffffff;
+          line-height: 1.4;
         }
 
         .pd-card p,
         .pd-card li {
-          color: var(--muted);
+          color: #cbd5e1;
+          font-size: 19px;
           line-height: 1.8;
-          font-size: 14px;
         }
 
         .pd-info-row {
-          padding: 14px 0;
+          padding: 18px 0;
           border-top: 1px solid var(--border);
         }
 
         .pd-info-key {
-          font-size: 10px;
+          font-size: 12px;
+          font-weight: 600;
           letter-spacing: 2px;
           text-transform: uppercase;
           color: var(--muted);
-          margin-bottom: 6px;
+          margin-bottom: 10px;
         }
 
-        /* WEBSITE PREVIEW */
+        .pd-info-row > div:last-child {
+          font-size: 19px;
+          line-height: 1.5;
+          color: #ffffff;
+        }
+
+        /* =====================================
+           WEBSITE PREVIEW
+        ===================================== */
 
         .pd-browser {
+          width: 100%;
+          max-width: 100%;
           background: var(--card);
           border: 1px solid var(--border);
           border-radius: 16px;
           overflow: hidden;
-          box-shadow: 0 25px 60px rgba(0,0,0,.35);
+          box-shadow: 0 25px 60px rgba(0,0,0,0.35);
           margin-top: 48px;
         }
 
@@ -260,7 +295,7 @@ export default async function ProjectDetailPage({ params }) {
           display: flex;
           align-items: center;
           gap: 14px;
-          padding: 12px 16px;
+          padding: 14px 18px;
           border-bottom: 1px solid var(--border);
           background: #101f33;
         }
@@ -268,30 +303,31 @@ export default async function ProjectDetailPage({ params }) {
         .pd-dots {
           display: flex;
           gap: 6px;
+          flex-shrink: 0;
         }
 
         .pd-dots span {
-          width: 9px;
-          height: 9px;
+          width: 10px;
+          height: 10px;
           border-radius: 50%;
-          background: rgba(255,255,255,.25);
+          background: rgba(255,255,255,0.25);
         }
 
         .pd-url {
           flex: 1;
           min-width: 0;
-          font-size: 12px;
+          font-size: 14px;
           color: var(--muted);
-          background: rgba(255,255,255,.06);
+          background: rgba(255,255,255,0.06);
           border-radius: 7px;
-          padding: 7px 12px;
+          padding: 9px 14px;
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
         }
 
         .pd-open {
-          font-size: 12px;
+          font-size: 14px;
           color: var(--gold);
           white-space: nowrap;
           text-decoration: none;
@@ -312,7 +348,7 @@ export default async function ProjectDetailPage({ params }) {
         }
 
         .pd-browser-body.shot {
-          max-height: 640px;
+          max-height: 750px;
           overflow-y: auto;
         }
 
@@ -320,13 +356,14 @@ export default async function ProjectDetailPage({ params }) {
           display: block;
           width: 100%;
           height: 750px;
-          border: 0;
+          border: none;
           background: #ffffff;
         }
 
         .pd-note {
-          margin-top: 12px;
-          font-size: 13px;
+          margin-top: 16px;
+          font-size: 15px;
+          line-height: 1.7;
           color: var(--muted);
         }
 
@@ -335,18 +372,22 @@ export default async function ProjectDetailPage({ params }) {
           text-decoration: none;
         }
 
-        /* CONTENT GRIDS */
+        /* =====================================
+           CONTENT GRIDS
+        ===================================== */
 
         .pd-grid-2 {
           display: grid;
-          gap: 18px;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 24px;
+          grid-template-columns:
+            repeat(2, minmax(0, 1fr));
         }
 
         .pd-grid-3 {
           display: grid;
-          gap: 18px;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 24px;
+          grid-template-columns:
+            repeat(3, minmax(0, 1fr));
         }
 
         .pd-card ul {
@@ -354,31 +395,35 @@ export default async function ProjectDetailPage({ params }) {
           padding: 0;
           margin: 0;
           display: grid;
-          gap: 8px;
+          gap: 12px;
         }
 
         .pd-card li::before {
           content: '•';
           color: var(--accent);
-          margin-right: 8px;
+          margin-right: 10px;
         }
 
-        /* FEATURE ICON */
+        /* =====================================
+           FEATURE ICON
+        ===================================== */
 
         .pd-icon {
-          width: 36px;
-          height: 36px;
+          width: 42px;
+          height: 42px;
           border-radius: 10px;
-          margin-bottom: 14px;
+          margin-bottom: 18px;
           display: flex;
           align-items: center;
           justify-content: center;
-          background: rgba(77,238,234,.12);
+          background: rgba(77,238,234,0.12);
           color: var(--accent);
-          font-size: 16px;
+          font-size: 20px;
         }
 
-        /* CTA SECTION */
+        /* =====================================
+           CALL TO ACTION
+        ===================================== */
 
         .pd-cta {
           background: linear-gradient(
@@ -386,7 +431,7 @@ export default async function ProjectDetailPage({ params }) {
             #0f766e 0%,
             #134e5e 100%
           );
-          padding: 65px 0;
+          padding: 75px 0;
         }
 
         .pd-cta-inner {
@@ -398,17 +443,18 @@ export default async function ProjectDetailPage({ params }) {
         }
 
         .pd-cta h2 {
-          font-size: 34px;
-          font-weight: 400;
-          max-width: 420px;
+          font-size: 38px;
+          font-weight: 500;
+          max-width: 520px;
           line-height: 1.3;
           color: #ffffff;
         }
 
         .pd-cta p {
-          margin-top: 10px;
-          color: rgba(255,255,255,.8);
-          font-size: 14px;
+          margin-top: 14px;
+          color: rgba(255,255,255,0.85);
+          font-size: 17px;
+          line-height: 1.7;
         }
 
         .pd-cta .pd-btn.primary {
@@ -421,11 +467,13 @@ export default async function ProjectDetailPage({ params }) {
         }
 
         .pd-cta .pd-btn.ghost {
-          border-color: rgba(255,255,255,.6);
+          border-color: rgba(255,255,255,0.6);
           color: #ffffff;
         }
 
-        /* RESPONSIVE DESIGN */
+        /* =====================================
+           RESPONSIVE DESIGN
+        ===================================== */
 
         @media (max-width: 1050px) {
           .pd-top {
@@ -433,7 +481,8 @@ export default async function ProjectDetailPage({ params }) {
           }
 
           .pd-grid-3 {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
           }
 
           .pd-live {
@@ -451,8 +500,33 @@ export default async function ProjectDetailPage({ params }) {
             grid-template-columns: 1fr;
           }
 
+          .pd-wrap {
+            padding: 0 18px;
+          }
+
           .pd-title {
             font-size: 36px;
+          }
+
+          .pd-h2 {
+            font-size: 30px;
+          }
+
+          .pd-card {
+            padding: 22px;
+          }
+
+          .pd-card h3 {
+            font-size: 21px;
+          }
+
+          .pd-card p,
+          .pd-card li {
+            font-size: 16px;
+          }
+
+          .pd-short {
+            font-size: 17px;
           }
 
           .pd-cta h2 {
@@ -464,15 +538,15 @@ export default async function ProjectDetailPage({ params }) {
           }
 
           .pd-open {
-            font-size: 10px;
+            font-size: 11px;
           }
 
           .pd-url {
-            font-size: 10px;
+            font-size: 11px;
           }
 
-          .pd-wrap {
-            padding: 0 18px;
+          .pd-live {
+            height: 450px;
           }
         }
 
@@ -480,25 +554,21 @@ export default async function ProjectDetailPage({ params }) {
 
       <div className="pd">
 
-        {/* PROJECT HEADER */}
+        {/* =====================================
+            PROJECT HEADER
+        ===================================== */}
 
         <section className="pd-section">
-
           <div className="pd-wrap">
 
-            <Link
-              href="/portfolio/"
-              className="pd-back"
-            >
+            <Link href="/portfolio/" className="pd-back">
               ← All projects
             </Link>
 
             <div className="pd-top">
 
               <div>
-
                 <div className="pd-tags">
-
                   <span className="pd-tag">
                     {project.category}
                   </span>
@@ -506,7 +576,6 @@ export default async function ProjectDetailPage({ params }) {
                   <span className="pd-tag">
                     {project.projectType}
                   </span>
-
                 </div>
 
                 <h1 className="pd-title">
@@ -518,7 +587,6 @@ export default async function ProjectDetailPage({ params }) {
                 </p>
 
                 <div className="pd-actions">
-
                   <Link
                     href="/contact/"
                     className="pd-btn primary"
@@ -534,68 +602,48 @@ export default async function ProjectDetailPage({ params }) {
                   >
                     Visit project ↗
                   </a>
-
                 </div>
-
               </div>
 
               {/* PROJECT INFORMATION */}
 
               <div className="pd-card">
-
-                <h3>
-                  Project information
-                </h3>
+                <h3>Project information</h3>
 
                 <div
                   className="pd-info-row"
                   style={{ marginTop: 16 }}
                 >
-
                   <div className="pd-info-key">
                     Project type
                   </div>
-
-                  <div>
-                    {project.projectType}
-                  </div>
-
+                  <div>{project.projectType}</div>
                 </div>
 
                 <div className="pd-info-row">
-
                   <div className="pd-info-key">
                     Industry
                   </div>
-
-                  <div>
-                    {project.industry}
-                  </div>
-
+                  <div>{project.industry}</div>
                 </div>
 
                 <div className="pd-info-row">
-
                   <div className="pd-info-key">
                     Project status
                   </div>
-
-                  <div>
-                    {project.status}
-                  </div>
-
+                  <div>{project.status}</div>
                 </div>
-
               </div>
 
             </div>
 
-            {/* WEBSITE PREVIEW */}
+            {/* =====================================
+                WEBSITE PREVIEW
+            ===================================== */}
 
             <div className="pd-browser">
 
               <div className="pd-browser-bar">
-
                 <div className="pd-dots">
                   <span />
                   <span />
@@ -614,44 +662,33 @@ export default async function ProjectDetailPage({ params }) {
                 >
                   Open in new tab ↗
                 </a>
-
               </div>
 
               {project.preview === 'live' ? (
-
                 <div className="pd-browser-body">
-
                   <iframe
-                    src={project.livePreview || project.website}   // ← was: src={project.website}
+                    src={project.livePreview || project.website}
                     title={`${project.title} website`}
                     className="pd-live"
                     loading="lazy"
                     sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
                   />
-
                 </div>
-
               ) : (
-
                 <div className="pd-browser-body shot">
-
                   <img
                     src={project.screenshot || project.image}
                     alt={`${project.title} website`}
                   />
-
                 </div>
-
               )}
 
             </div>
 
             {project.preview === 'live' && (
-
               <p className="pd-note">
                 Scroll inside the window to browse the full website.
                 If it does not load,{' '}
-
                 <a
                   href={project.website}
                   target="_blank"
@@ -660,17 +697,16 @@ export default async function ProjectDetailPage({ params }) {
                   open it in a new tab
                 </a>.
               </p>
-
             )}
 
           </div>
-
         </section>
 
-        {/* PROJECT OVERVIEW */}
+        {/* =====================================
+            PROJECT OVERVIEW
+        ===================================== */}
 
         <section className="pd-section alt">
-
           <div className="pd-wrap">
 
             <div className="pd-label">
@@ -684,113 +720,67 @@ export default async function ProjectDetailPage({ params }) {
             <div className="pd-grid-2">
 
               <div className="pd-card">
-
-                <h3>
-                  What the project is
-                </h3>
-
-                <p>
-                  {project.overview.what}
-                </p>
-
+                <h3>What the project is</h3>
+                <p>{project.overview.what}</p>
               </div>
 
               <div className="pd-card">
-
-                <h3>
-                  Business purpose
-                </h3>
-
-                <p>
-                  {project.overview.purpose}
-                </p>
-
+                <h3>Business purpose</h3>
+                <p>{project.overview.purpose}</p>
               </div>
 
               <div className="pd-card">
-
-                <h3>
-                  Who it is for
-                </h3>
-
-                <p>
-                  {project.overview.audience}
-                </p>
-
+                <h3>Who it is for</h3>
+                <p>{project.overview.audience}</p>
               </div>
 
               <div className="pd-card">
-
-                <h3>
-                  Main objectives
-                </h3>
-
+                <h3>Main objectives</h3>
                 <ul>
                   {project.overview.objectives.map((item) => (
-                    <li key={item}>
-                      {item}
-                    </li>
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
-
               </div>
 
             </div>
-
           </div>
-
         </section>
 
-        {/* CHALLENGE AND SOLUTION */}
+        {/* =====================================
+            CHALLENGE AND SOLUTION
+        ===================================== */}
 
         <section className="pd-section">
-
           <div className="pd-wrap">
 
             <div className="pd-grid-2">
 
               <div className="pd-card">
-
                 <div className="pd-label">
                   Before
                 </div>
-
-                <h3>
-                  Challenge
-                </h3>
-
-                <p>
-                  {project.challenge}
-                </p>
-
+                <h3>Challenge</h3>
+                <p>{project.challenge}</p>
               </div>
 
               <div className="pd-card">
-
                 <div className="pd-label">
                   PrimeSource Consulting LLP
                 </div>
-
-                <h3>
-                  Solution
-                </h3>
-
-                <p>
-                  {project.solution}
-                </p>
-
+                <h3>Solution</h3>
+                <p>{project.solution}</p>
               </div>
 
             </div>
-
           </div>
-
         </section>
 
-        {/* KEY FEATURES */}
+        {/* =====================================
+            KEY FEATURES
+        ===================================== */}
 
         <section className="pd-section alt">
-
           <div className="pd-wrap">
 
             <div className="pd-label">
@@ -804,38 +794,25 @@ export default async function ProjectDetailPage({ params }) {
             <div className="pd-grid-2">
 
               {project.features.map((feature) => (
-
                 <div
                   className="pd-card"
                   key={feature.title}
                 >
-
-                  <div className="pd-icon">
-                    ✓
-                  </div>
-
-                  <h3>
-                    {feature.title}
-                  </h3>
-
-                  <p>
-                    {feature.text}
-                  </p>
-
+                  <div className="pd-icon">✓</div>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.text}</p>
                 </div>
-
               ))}
 
             </div>
-
           </div>
-
         </section>
 
-        {/* RESULTS AND BUSINESS VALUE */}
+        {/* =====================================
+            RESULTS AND BUSINESS VALUE
+        ===================================== */}
 
         <section className="pd-section">
-
           <div className="pd-wrap">
 
             <div className="pd-label">
@@ -849,49 +826,39 @@ export default async function ProjectDetailPage({ params }) {
             <div className="pd-grid-3">
 
               {project.results.map((result) => (
-
                 <div
                   className="pd-card"
                   key={result}
                 >
-
-                  <p>
-                    {result}
-                  </p>
-
+                  <p>{result}</p>
                 </div>
-
               ))}
 
             </div>
-
           </div>
-
         </section>
 
-        {/* CALL TO ACTION */}
+        {/* =====================================
+            CALL TO ACTION
+        ===================================== */}
 
         <section className="pd-cta">
-
           <div className="pd-wrap pd-cta-inner">
 
             <div>
-
               <h2>
                 Have a similar project in mind?
               </h2>
-
               <p>
-                Let’s build the right digital solution for your business.
+                Let’s build the right digital solution
+                for your business.
               </p>
-
             </div>
 
             <div
               className="pd-actions"
               style={{ marginTop: 0 }}
             >
-
               <Link
                 href="/contact/"
                 className="pd-btn primary"
@@ -905,11 +872,9 @@ export default async function ProjectDetailPage({ params }) {
               >
                 Contact Us
               </Link>
-
             </div>
 
           </div>
-
         </section>
 
       </div>
