@@ -27,7 +27,7 @@ export default function ClientLogoStrip() {
       </div>
       <div className="mt-3 flex items-center justify-center gap-4 px-4 text-sm text-soft">
         <span>Demo logos</span>
-        <button type="button" onClick={() => setPaused(!paused)} className="rounded-md border border-aqua/25 px-3 py-1.5 hover:text-white motion-reduce:hidden">
+        <button type="button" onClick={() => setPaused(!paused)} className="min-h-11 rounded-md border border-aqua/25 px-4 hover:text-white motion-reduce:hidden">
           {paused ? 'Resume scrolling' : 'Pause scrolling'}
         </button>
       </div>

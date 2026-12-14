@@ -35,7 +35,7 @@ function Service({serviceKey}){
    title,
    intro,
    sections: topics.map(topic => [topic, serviceDescriptions[topic]]),
-   faq: faq?.map(question => [question, <Link className="text-aqua underline" href="/contact/">Discuss this with our team</Link>]),
+   faq: faq?.map(question => [question, <Link className="inline-block py-2 text-aqua underline" href="/contact/">Discuss this with our team</Link>]),
  };
  return <DevelopmentService label={serviceLabels[serviceKey]} image={serviceKey} content={content}/>;
 }
@@ -53,6 +53,6 @@ export default async function Page({params}){
  if(group==='career') content=<><Hero label="Join Our Team" title="Current Job Openings" image="team"/><Section><div className="grid items-start gap-7 xl:grid-cols-[.42fr_1.58fr]"><aside className="service-index rounded-2xl p-7 xl:sticky xl:top-28"><h2 className="text-xl font-bold">Find your next role</h2><p className="mt-3 text-soft">Search by job title or location, or filter by work arrangement.</p></aside><div><JobBoard/></div></div></Section></>;
  if(group==='blog') content=<Blog articleKey={key}/>;
  if(group==='testimonial') content=<><Hero title="What People Are Saying" sub="Hear from the clients we've partnered with and the professionals we've placed." image="hr"/><Section><div className="story-panel rounded-3xl p-4 sm:p-10"><Reviews/></div></Section></>;
- if(group==='contact') content=<><Hero title="Contact Us" image="strategy"/><Section><div className="grid items-start gap-8 lg:grid-cols-[.8fr_1.2fr]"><div className="service-index rounded-2xl p-8"><h2 className="h2">Let’s talk about your project</h2><p className="mt-5 text-soft">PrimeSource Consulting LLP</p><div className="mt-5 grid gap-3 text-aqua"><a href="mailto:connect@primesourcellp.com">connect@primesourcellp.com</a><a href="tel:+919150280269">+91 91502 80269</a></div></div><Enquiry/></div></Section></>;
+ if(group==='contact') content=<><Hero title="Contact Us" image="strategy"/><Section><div className="grid items-start gap-8 lg:grid-cols-[.8fr_1.2fr]"><div className="service-index rounded-2xl p-8"><h2 className="h2">Let’s talk about your project</h2><p className="mt-5 text-soft">PrimeSource Consulting LLP</p><div className="mt-5 grid gap-3 text-aqua"><a className="block py-2" href="mailto:connect@primesourcellp.com">connect@primesourcellp.com</a><a className="block py-2" href="tel:+919150280269">+91 91502 80269</a></div></div><Enquiry/></div></Section></>;
  return <Frame active={pages[group]}>{content}</Frame>;
 }

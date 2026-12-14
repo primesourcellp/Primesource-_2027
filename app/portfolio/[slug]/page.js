@@ -208,9 +208,11 @@ export default async function ProjectDetailPage({ params }) {
           color: #081829;
         }
 
-        .pd-btn.primary:hover {
-          background: #f0cc7b;
-          transform: translateY(-2px);
+        @media (hover: hover) {
+          .pd-btn.primary:hover {
+            background: #f0cc7b;
+            transform: translateY(-2px);
+          }
         }
 
         .pd-btn.ghost {
@@ -236,9 +238,11 @@ export default async function ProjectDetailPage({ params }) {
           transition: all 0.3s ease;
         }
 
-        .pd-card:hover {
-          border-color: rgba(77,238,234,0.35);
-          transform: translateY(-3px);
+        @media (hover: hover) {
+          .pd-card:hover {
+            border-color: rgba(77,238,234,0.35);
+            transform: translateY(-3px);
+          }
         }
 
         .pd-card h3 {
@@ -538,15 +542,32 @@ export default async function ProjectDetailPage({ params }) {
           }
 
           .pd-open {
-            font-size: 11px;
+            font-size: 12px;
           }
 
           .pd-url {
-            font-size: 11px;
+            font-size: 12px;
           }
 
           .pd-live {
             height: 450px;
+          }
+        }
+
+        /* Touch screens: comfortable tap size for the small text links */
+        @media (pointer: coarse) {
+          .pd-back,
+          .pd-open {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+          }
+        }
+
+        /* Phones held sideways: keep the preview window within the screen */
+        @media (orientation: landscape) and (max-height: 500px) {
+          .pd-live {
+            height: 80dvh;
           }
         }
 
@@ -671,7 +692,7 @@ export default async function ProjectDetailPage({ params }) {
                     title={`${project.title} website`}
                     className="pd-live"
                     loading="lazy"
-                    sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                    sandbox="allow-scripts allow-popups allow-forms"
                   />
                 </div>
               ) : (

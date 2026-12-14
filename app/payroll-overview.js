@@ -48,7 +48,7 @@ export default function PayrollOverview() {
               <ul className="mt-4 list-disc space-y-2 pl-5 text-soft marker:text-gold">
                 {points.map(point => <li key={point}>{point}</li>)}
               </ul>
-              {index === 1 && <Link href="/services/payroll-management/" className="mt-5 inline-block text-gold underline underline-offset-4">Explore Payroll Management</Link>}
+              {index === 1 && <Link href="/services/payroll-management/" className="mt-5 inline-block py-2 text-gold underline underline-offset-4">Explore Payroll Management</Link>}
             </div>
           </section>
         ))}

@@ -4,14 +4,14 @@ import { CodeBracketIcon as Code2, UsersIcon as Users, WalletIcon as WalletCards
 import { nav, serviceLabels } from './content';
 
 export function Photo({name, alt, className='', priority=false}) {
-  return <img src={'/images/'+name+'.webp'} alt={alt} width={1440} height={1080} priority={priority} className={className}/>;
+  return <img src={'/images/'+name+'.webp'} alt={alt} width={1440} height={1080} fetchPriority={priority ? 'high' : undefined} className={className}/>;
 }
 export function Footer(){
  return <footer className="site-glass border-t border-aqua/20"><div className="shell grid gap-9 py-12 sm:grid-cols-2 lg:grid-cols-4">
  <div><Link href="/" className="inline-block px-3 py-1.5"><img src="/images/logo.webp" width={112} height={49} alt="PrimeSource" /></Link><p className="footer-tagline mt-4 text-white"><strong>Driven by our proactive mindset and purposeful actions, we consistently turn vision into impact.</strong></p></div>
- <div><h2 className="mb-4 font-bold text-aqua">Contact Us</h2><address className="grid gap-3 text-sm not-italic text-soft"><span>Registered Address<br/>10/91/K6, Nehru Nagar, Surandai Road, Pavoorchatram, Tenkasi District 627806</span><span>Office Location<br/>Block L, Embassy TechVillage, Outer Ring Rd, Bellandur, Bengaluru 560103</span><a href="mailto:connect@primesourcellp.com">connect@primesourcellp.com</a><a href="tel:+919150280269">+91 91502 80269</a></address></div>
- <div><h2 className="mb-4 font-bold text-aqua">Useful Links</h2><div className="grid gap-2 text-sm text-soft">{nav.map(([label,path])=><Link key={path} href={path} className="hover:text-gold">{label}</Link>)}</div></div>
- <div><h2 className="mb-4 font-bold text-aqua">Our Services</h2><div className="grid gap-2 text-sm text-soft">{Object.entries(serviceLabels).map(([key,label])=><Link key={key} href={'/services/'+key+'/'} className="hover:text-gold">{label}</Link>)}</div></div></div>
+ <div><h2 className="mb-4 font-bold text-aqua">Contact Us</h2><address className="grid gap-3 text-sm not-italic text-soft"><span>Registered Address<br/>10/91/K6, Nehru Nagar, Surandai Road, Pavoorchatram, Tenkasi District 627806</span><span>Office Location<br/>Block L, Embassy TechVillage, Outer Ring Rd, Bellandur, Bengaluru 560103</span><a href="mailto:connect@primesourcellp.com" className="flex min-h-11 items-center lg:min-h-0">connect@primesourcellp.com</a><a href="tel:+919150280269" className="flex min-h-11 items-center lg:min-h-0">+91 91502 80269</a></address></div>
+ <div><h2 className="mb-4 font-bold text-aqua">Useful Links</h2><div className="grid gap-2 text-sm text-soft">{nav.map(([label,path])=><Link key={path} href={path} className="flex min-h-11 items-center hover:text-gold lg:min-h-0">{label}</Link>)}</div></div>
+ <div><h2 className="mb-4 font-bold text-aqua">Our Services</h2><div className="grid gap-2 text-sm text-soft">{Object.entries(serviceLabels).map(([key,label])=><Link key={key} href={'/services/'+key+'/'} className="flex min-h-11 items-center hover:text-gold lg:min-h-0">{label}</Link>)}</div></div></div>
  <div className="shell border-t border-aqua/15 py-5 text-xs text-soft">© 2026 PrimeSource Consulting LLP. All rights reserved.</div></footer>;
 }
 export function Frame({active,children}){return <><a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-ink focus:p-3">Skip to main content</a><Header active={active}/><main id="main">{children}</main><Footer/></>;}
@@ -29,7 +29,7 @@ export function Hero({title,sub,image,label,children,parallax=false}){
  </div></section>;
 }
 export function Section({children,className=''}){return <section className={'shell scroll-reveal py-10 lg:py-15 '+className}>{children}</section>;}
-export function Accordion({items}){return <div className="grid gap-2">{items.map(([title,detail],i)=><details key={title+i} className="glass group px-4 py-3"><summary className="flex list-none items-center justify-between gap-4 font-semibold">{title}<Plus className="size-4 shrink-0 text-gold group-open:rotate-45" aria-hidden="true"/></summary><div className="pt-3 leading-7 text-soft">{detail}</div></details>)}</div>;}
+export function Accordion({items}){return <div className="grid gap-2">{items.map(([title,detail],i)=><details key={title+i} className="glass group px-4 py-3"><summary className="flex min-h-11 list-none items-center justify-between gap-4 font-semibold">{title}<Plus className="size-4 shrink-0 text-gold group-open:rotate-45" aria-hidden="true"/></summary><div className="pt-3 leading-7 text-soft">{detail}</div></details>)}</div>;}
 export const core=[['Software Development','Custom software solutions tailored to your business needs.','software','website-development',Code2],['HR Consulting','Strategic HR solutions to build and manage high-performing teams.','hr','hr-consulting',Users],['Payroll Management','Reliable and compliant payroll services for your business.','payroll','payroll-management',WalletCards]];
 export function ServiceCards() {
  return <div className="grid gap-5 md:grid-cols-3">

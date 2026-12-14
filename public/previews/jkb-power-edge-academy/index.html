@@ -140,6 +140,19 @@
     .highlights,.cards,.foot{grid-template-columns:1fr}
     section{padding:64px 0}
   }
+
+  /* Stop wide content pushing the page sideways on phones */
+  .hero-grid>*,.split>*,.contact-grid>*,.founder>*{min-width:0}
+  input,select{width:100%;min-width:0}
+  /* Mobile tap targets */
+  .link{display:inline-block;padding:.55rem 0}
+  summary{padding:.4rem 0}
+  .menu a{display:block;padding:.45rem 0}
+  footer ul a{display:inline-block;padding:.4rem 0}
+  .menu.open{max-height:calc(100dvh - 80px);overflow-y:auto}
+
+  /* Phones held sideways (and the short preview window): don't pin the header */
+  @media (orientation:landscape) and (max-height:500px){header{position:relative !important}}
 </style>
 </head>
 <body>

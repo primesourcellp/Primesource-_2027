@@ -38,7 +38,7 @@ export default function AboutPage() {
               <div className="mt-auto">
                 <Accordion items={items.map((item, i) => [
                   item,
-                  <Link className="text-aqua underline" href={'/services/'+(routes[i] ?? routes[0])+'/'}>
+                  <Link className="inline-block py-2 text-aqua underline" href={'/services/'+(routes[i] ?? routes[0])+'/'}>
                     {index === 0 ? 'Explore '+item : 'Explore the service'}
                   </Link>,
                 ])}/>
@@ -58,7 +58,7 @@ export default function AboutPage() {
             <p className="mt-4 max-w-2xl leading-relaxed text-soft">{differenceCopy}</p>
           </div>
           <Accordion items={strengths.map(strength => [
-            strength, <Link className="text-aqua underline" href="/contact/">Talk to our team</Link>,
+            strength, <Link className="inline-block py-2 text-aqua underline" href="/contact/">Talk to our team</Link>,
           ])}/>
         </div>
       </div>

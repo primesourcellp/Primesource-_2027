@@ -39,10 +39,12 @@ export default function PortfolioPage() {
           transition: all 0.3s ease;
         }
 
-        .pf-card:hover {
-          transform: translateY(-6px);
-          border-color: #d6ae5b;
-          box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+        @media (hover: hover) {
+          .pf-card:hover {
+            transform: translateY(-6px);
+            border-color: #d6ae5b;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+          }
         }
 
         .pf-image {
@@ -60,8 +62,10 @@ export default function PortfolioPage() {
           transition: transform 0.5s ease;
         }
 
-        .pf-card:hover .pf-image img {
-          transform: scale(1.04);
+        @media (hover: hover) {
+          .pf-card:hover .pf-image img {
+            transform: scale(1.04);
+          }
         }
 
         .pf-content {
@@ -81,7 +85,7 @@ export default function PortfolioPage() {
 
         .pf-category {
           color: #4deeea;
-          font-size: 11px;
+          font-size: 12px;
           letter-spacing: 2px;
           text-transform: uppercase;
         }
@@ -91,7 +95,7 @@ export default function PortfolioPage() {
           border-radius: 6px;
           background: rgba(77,238,234,0.12);
           color: #4deeea;
-          font-size: 10px;
+          font-size: 12px;
           text-transform: uppercase;
         }
 
@@ -116,6 +120,24 @@ export default function PortfolioPage() {
           font-weight: 600;
         }
 
+        /* Page hero + grid spacing (replaces py-20 / py-16, which are not in global.css) */
+        .pf-hero {
+          padding: 80px 0;
+        }
+
+        .pf-section {
+          padding: 64px 0;
+        }
+
+        .pf-eyebrow {
+          letter-spacing: 5px;
+        }
+
+        .pf-h1 {
+          font-size: clamp(3rem, 8vw, 4.5rem);
+          line-height: 1.05;
+        }
+
         @media (max-width: 1050px) {
           .pf-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -123,6 +145,14 @@ export default function PortfolioPage() {
         }
 
         @media (max-width: 650px) {
+          .pf-hero {
+            padding: 48px 0;
+          }
+
+          .pf-section {
+            padding: 40px 0;
+          }
+
           .pf-wrap {
             padding: 0 18px;
           }
@@ -137,12 +167,23 @@ export default function PortfolioPage() {
           }
         }
 
+        /* Phones held sideways */
+        @media (orientation: landscape) and (max-height: 500px) {
+          .pf-hero {
+            padding: 32px 0;
+          }
+
+          .pf-section {
+            padding: 32px 0;
+          }
+        }
+
       `}</style>
 
       {/* HERO SECTION */}
 
       <section
-        className="py-20"
+        className="pf-hero"
         style={{
           background:
             'linear-gradient(180deg,#061221 0%,#081829 100%)'
@@ -150,12 +191,12 @@ export default function PortfolioPage() {
       >
         <div className="pf-wrap">
 
-          <span className="text-gold uppercase tracking-[5px] text-sm">
+          <span className="pf-eyebrow text-gold uppercase text-sm">
             Projects
           </span>
 
           <h1
-            className="mt-5 text-5xl md:text-6xl lg:text-7xl"
+            className="pf-h1 mt-5"
             style={{
               fontWeight: 300,
               maxWidth: '1000px'
@@ -177,7 +218,7 @@ export default function PortfolioPage() {
       {/* PORTFOLIO GRID */}
 
       <section
-        className="py-16"
+        className="pf-section"
         style={{
           background: '#081829'
         }}

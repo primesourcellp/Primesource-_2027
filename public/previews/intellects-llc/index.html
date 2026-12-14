@@ -43,7 +43,7 @@
   .dd:hover ul,.dd:focus-within ul{display:block}
   .dd ul a{display:block;padding:.55rem .8rem;border-radius:8px;font-weight:500}
   .dd ul a:hover{background:var(--soft)}
-  .burger{display:none;background:none;border:0;font-size:1.6rem;color:var(--violet);cursor:pointer}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;font-size:1.4rem;color:var(--violet);cursor:pointer}
 
   /* Hero */
   .hero{padding:80px 0 100px;position:relative;overflow:hidden}
@@ -127,6 +127,16 @@
     section{padding:70px 0}
     .side{display:none}
   }
+
+  /* Mobile tap targets */
+  .foot .contact a{display:inline-block;padding:.45rem 0}
+  footer ul a{display:inline-block;padding:.4rem 0}
+  .menu.open > li > a,.menu.open .dd > span{display:block;padding:.45rem 0}
+  .menu.open{max-height:calc(100dvh - 78px);overflow-y:auto}
+  .hero-grid>*,.split>*{min-width:0}
+
+  /* Phones held sideways (and the short preview window): don't pin the header */
+  @media (orientation:landscape) and (max-height:500px){header{position:relative !important}}
 </style>
 </head>
 <body>

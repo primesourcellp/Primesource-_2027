@@ -480,3 +480,25 @@ to{transform:translate(0)}
 @property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
 @property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}
 
+/* ---- Mobile fixes (keep outside any @layer so they override the utilities) ---- */
+
+/* Phones held sideways: hero must not be taller than the screen */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-stage > .shell {
+    min-height: 0;
+    padding-block: 2rem;
+  }
+  .hero-stage h1 {
+    font-size: clamp(1.75rem, 7vh, 2.75rem);
+    line-height: 1.05;
+  }
+}
+
+/* Services dropdown on tablets/desktop: solid background so the hero text does not show through */
+@media (min-width: 64rem) {
+  .desktop-service-menu {
+    background: #0b2a31;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

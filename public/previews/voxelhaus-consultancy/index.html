@@ -42,7 +42,7 @@
   .menu a{position:relative;padding:.4rem 0;color:#dfe6f3}
   .menu a:hover,.menu a.active{color:var(--cyan)}
   .menu a.active::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--cyan);border-radius:2px}
-  .burger{display:none;background:none;border:0;color:var(--cyan);font-size:1.6rem;cursor:pointer}
+  .burger{display:none;background:none;border:1px solid rgba(0,240,255,.35);border-radius:10px;width:44px;height:44px;color:var(--cyan);font-size:1.4rem;cursor:pointer}
 
   /* Hero */
   .hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;position:relative;
@@ -137,6 +137,16 @@
     section{padding:70px 0}
     .stats{gap:2rem}
   }
+
+  /* Mobile tap targets */
+  .more{display:inline-block;padding:.6rem 0}
+  .menu.open a{display:block;padding:.45rem 0}
+  footer ul a{display:inline-block;padding:.4rem 0}
+  .menu.open{max-height:calc(100dvh - 80px);overflow-y:auto}
+  .split>*,.svc>*,.proc>*{min-width:0}
+
+  /* Phones held sideways (and the short preview window): don't pin the header */
+  @media (orientation:landscape) and (max-height:500px){header{position:relative !important}}
 </style>
 </head>
 <body>

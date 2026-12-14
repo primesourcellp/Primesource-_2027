@@ -26,7 +26,7 @@ function CapabilityCards({ items }) {
     {items.map(([title, description, route]) => <li key={title} className="glass flex flex-col p-5">
       <h3 className="text-2xl font-semibold">{title}</h3>
       <p className="mt-2 leading-6 text-soft">{description}</p>
-      {route && <Link href={'/services/'+route+'/'} className="mt-auto self-start pt-3 font-semibold text-gold underline underline-offset-4">Explore {title}</Link>}
+      {route && <Link href={'/services/'+route+'/'} className="mt-auto self-start py-3 font-semibold text-gold underline underline-offset-4">Explore {title}</Link>}
     </li>)}
   </ul>;
 }
@@ -97,7 +97,7 @@ export default function ServicesOverview() {
         <p className="max-w-3xl text-soft">Get support with salary processing, payroll records, and day-to-day administration.</p>
         <div className="mt-4 flex flex-wrap gap-4">
           <Link href="/services/payroll-management/" className="button">Explore HR Payroll Management</Link>
-          <Link href="/services/payroll-services/" className="self-center text-gold underline underline-offset-4">View Payroll Services</Link>
+          <Link href="/services/payroll-services/" className="self-center py-2 text-gold underline underline-offset-4">View Payroll Services</Link>
         </div>
       </div>
     </Section>

@@ -4,3 +4,10 @@
   z-index: 40;
   border-bottom: 1px solid #78d9d633;
 }
+
+/* Phones held sideways: a sticky header would use ~25% of the screen */
+@media (orientation: landscape) and (max-height: 500px) {
+  .header {
+    position: relative;
+  }
+}
