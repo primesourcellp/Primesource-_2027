@@ -80,9 +80,10 @@ export default async function ProjectDetailPage({ params }) {
         }
 
         .pd-wrap {
-          max-width: 1100px;
+          width: 100%;
+          max-width: 1500px;
           margin: 0 auto;
-          padding: 0 24px;
+          padding: 0 32px;
         }
 
         .pd-section {
@@ -126,11 +127,11 @@ export default async function ProjectDetailPage({ params }) {
 
         .pd-top {
           display: grid;
-          gap: 40px;
+          gap: 48px;
           align-items: start;
-          grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+          grid-template-columns: minmax(0, 1.8fr) minmax(300px, 0.8fr);
           margin-top: 28px;
-        }
+          }
 
         .pd-tags {
           display: flex;
@@ -318,7 +319,7 @@ export default async function ProjectDetailPage({ params }) {
         .pd-live {
           display: block;
           width: 100%;
-          height: 640px;
+          height: 750px;
           border: 0;
           background: #ffffff;
         }
@@ -426,7 +427,7 @@ export default async function ProjectDetailPage({ params }) {
 
         /* RESPONSIVE DESIGN */
 
-        @media (max-width: 900px) {
+        @media (max-width: 1050px) {
           .pd-top {
             grid-template-columns: 1fr;
           }
