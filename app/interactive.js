@@ -1,33 +1,54 @@
 'use client';
 
-import { useState } from 'react';
-import { jobs } from './content';
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { testimonials } from './testimonials';
+import { fetchJobs, saveJob, jobTypeLabel } from './jobs-api';
 
 /* ============================================
    JOB BOARD
+   Jobs come from the APIs listed in app/jobs-api.js
 ============================================ */
 
+const JOBS_PER_PAGE = 12;
+
 export function JobBoard() {
+  const [jobs, setJobs] = useState([]);
+  const [status, setStatus] = useState('loading'); // loading | ready | error
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All');
+  const [page, setPage] = useState(1);
 
-  const modes = [
-    'All',
-    ...new Set(jobs.map(job => job[4] ?? 'Onsite'))
-  ];
+  function loadJobs() {
+    setStatus('loading');
+    fetchJobs()
+      .then(list => {
+        setJobs(list);
+        setStatus('ready');
+      })
+      .catch(() => setStatus('error'));
+  }
 
-  const list = jobs.filter(job => {
-    const mode = job[4] ?? 'Onsite';
+  useEffect(loadJobs, []);
+  useEffect(() => setPage(1), [query, filter]);
 
-    return (
-      (filter === 'All' || filter === mode) &&
-      [...job.slice(0, 4), mode]
-        .join(' ')
-        .toLowerCase()
-        .includes(query.trim().toLowerCase())
-    );
-  });
+  const modes = ['All', 'Remote', 'Onsite', 'Hybrid'];
+
+  const list = jobs.filter(job =>
+    (filter === 'All' || jobTypeLabel(job) === filter) &&
+    [job.jobName, job.jobLocation, job.skillsName, job.jobType]
+      .join(' ')
+      .toLowerCase()
+      .includes(query.trim().toLowerCase())
+  );
+
+  const pages = Math.max(1, Math.ceil(list.length / JOBS_PER_PAGE));
+  const pageJobs = list.slice((page - 1) * JOBS_PER_PAGE, page * JOBS_PER_PAGE);
+
+  function goToPage(number) {
+    setPage(number);
+    document.getElementById('job-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   return (
     <>
@@ -35,7 +56,7 @@ export function JobBoard() {
         <input
           aria-label="Search job openings"
           className="field min-w-48 flex-1"
-          placeholder="Search by title, location, or type…"
+          placeholder="Search by title, location, skills, or type…"
           value={query}
           onChange={e => setQuery(e.target.value)}
         />
@@ -59,54 +80,93 @@ export function JobBoard() {
         </div>
       </div>
 
-      <p role="status" className="my-5 text-soft">
-        {list.length} preview listings
-      </p>
+      {status === 'loading' && (
+        <div className="glass mt-5 p-8">Loading job openings…</div>
+      )}
 
-      {list.length === 0 ? (
-        <div className="glass p-8">No matching listings.</div>
-      ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {list.map(([title, place, experience, pay, mode = 'Onsite']) => (
-            <article key={title + place} className="glass grid gap-3 p-5">
-              <h2 className="text-xl font-bold">{title}</h2>
-              <span className="text-sm font-semibold text-aqua">{mode}</span>
-              <p className="text-soft">{place}</p>
+      {status === 'error' && (
+        <div className="glass mt-5 p-8">
+          <p>Unable to load job openings right now.</p>
+          <button type="button" className="button mt-5" onClick={loadJobs}>
+            Retry
+          </button>
+        </div>
+      )}
 
-              <div className="flex flex-wrap gap-2 text-sm">
+      {status === 'ready' && (
+        <>
+          <p id="job-list" role="status" className="my-5 text-soft">
+            {list.length} jobs found{list.length > 0 && ` · Page ${page} of ${pages}`}
+          </p>
 
-                 {/* EXPERIENCE */}
+          {list.length === 0 ? (
+            <div className="glass p-8">No matching jobs.</div>
+          ) : (
+            <div className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {pageJobs.map((job, index) => (
+                <article
+                  key={job.id + index}
+                  className="glass grid gap-3 p-5"
+                >
+                  <h2 className="text-xl font-bold">{String(job.jobName ?? '').trim()}</h2>
+                  <span className="text-sm font-semibold text-aqua">{jobTypeLabel(job)}</span>
+                  <p className="text-soft">{job.jobLocation}</p>
 
-                 <span className="career-info-badge rounded bg-ink px-2 py-1">
-                 {experience}
-                 </span>
+                  <div className="flex flex-wrap gap-2 text-sm">
 
-                  {/* SALARY */}
+                    {/* EXPERIENCE */}
 
-                  <span className="career-info-badge rounded bg-ink px-2 py-1">
-                    {pay}
-                  </span>
+                    {job.jobExperience && (
+                      <span className="career-info-badge rounded bg-ink px-2 py-1">
+                        {job.jobExperience}
+                      </span>
+                    )}
 
-                </div>
+                    {/* SALARY */}
 
-              <details className="mt-3">
-                <summary className="button">View Details</summary>
-                <p className="mt-3 text-soft">
-                  Contact PrimeSource for the full description and current availability.
-                </p>
-                <a
-                  className="mt-2 inline-block py-2 font-semibold text-aqua"
-                  href={
-                    'mailto:connect@primesourcellp.com?subject=' +
-                    encodeURIComponent(title)
+                    {job.jobSalaryRange && (
+                      <span className="career-info-badge rounded bg-ink px-2 py-1">
+                        {job.jobSalaryRange}
+                      </span>
+                    )}
+
+                  </div>
+
+                  {/* VIEW DETAILS → opens /apply/?jobId=... */}
+
+                  <Link
+                    href={'/apply/?jobId=' + encodeURIComponent(job.id)}
+                    prefetch={false}
+                    onClick={() => saveJob(job)}
+                    className="button mt-3"
+                  >
+                    View Details →
+                  </Link>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {pages > 1 && (
+            <nav className="mt-7 flex flex-wrap justify-center gap-2" aria-label="Job pages">
+              {Array.from({ length: pages }, (_, i) => i + 1).map(number => (
+                <button
+                  key={number}
+                  type="button"
+                  aria-current={number === page ? 'page' : undefined}
+                  onClick={() => goToPage(number)}
+                  className={
+                    number === page
+                      ? 'button'
+                      : 'min-h-11 rounded-lg border border-aqua/25 px-4 py-2 text-sm'
                   }
                 >
-                  Enquire about this role
-                </a>
-              </details>
-            </article>
-          ))}
-        </div>
+                  {number}
+                </button>
+              ))}
+            </nav>
+          )}
+        </>
       )}
     </>
   );
