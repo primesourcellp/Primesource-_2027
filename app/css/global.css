@@ -502,3 +502,109 @@ to{transform:translate(0)}
     backdrop-filter: none;
   }
 }
+
+
+/* ============================================
+   PRIMESOURCE FOOTER FONT CUSTOMIZATION
+   Normal Professional Font
+============================================ */
+
+/* Main Footer */
+
+footer {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.7;
+}
+
+/* Footer Section Headings */
+
+footer h2,
+footer h3,
+footer h4 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Footer Description */
+
+footer p {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* Footer Contact Information */
+
+footer address,
+footer address span,
+footer address a {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* Footer Navigation Links */
+
+footer a {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* Footer Tagline */
+
+footer .footer-tagline,
+footer .footer-tagline strong {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* Footer Copyright */
+
+footer .text-xs {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* ============================================
+   MOBILE FOOTER FONT STYLING
+============================================ */
+
+@media (max-width: 768px) {
+
+  footer h2,
+  footer h3,
+  footer h4 {
+    font-size: 16px;
+  }
+
+  footer p,
+  footer address,
+  footer address span,
+  footer address a,
+  footer a {
+    font-size: 13px;
+  }
+
+  footer .footer-tagline,
+  footer .footer-tagline strong {
+    font-size: 16px;
+  }
+
+  footer .text-xs {
+    font-size: 12px;
+  }
+
+}
