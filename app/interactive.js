@@ -74,9 +74,20 @@ export function JobBoard() {
               <p className="text-soft">{place}</p>
 
               <div className="flex flex-wrap gap-2 text-sm">
-                <span className="rounded bg-ink px-2 py-1">{experience}</span>
-                <span className="rounded bg-ink px-2 py-1">{pay}</span>
-              </div>
+
+                 {/* EXPERIENCE */}
+
+                 <span className="career-info-badge rounded bg-ink px-2 py-1">
+                 {experience}
+                 </span>
+
+                  {/* SALARY */}
+
+                  <span className="career-info-badge rounded bg-ink px-2 py-1">
+                    {pay}
+                  </span>
+
+                </div>
 
               <details className="mt-3">
                 <summary className="button">View Details</summary>

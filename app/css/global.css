@@ -635,3 +635,25 @@ footer .text-xs {
     animation: none;
   }
 }
+/* ============================================
+   PRIMESOURCE CAREER PAGE
+   EXPERIENCE AND SALARY FONT FIX
+============================================ */
+
+.career-info-badge {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  font-style: normal;
+  letter-spacing: 0.2px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+  .career-info-badge {
+    font-size: 12px;
+  }
+}
