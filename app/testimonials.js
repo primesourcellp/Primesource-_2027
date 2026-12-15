@@ -1,0 +1,66 @@
+export const testimonials = {
+  clients: [
+    {
+      id: 1,
+      name: 'Vishnupriya S',
+      designation: 'HR',
+      company: 'Swelect Energy Systems',
+      rating: 5,
+      review:
+        'Primesource has been an invaluable partner in our recruitment process. Their deep understanding of our industry, combined with a keen eye for talent, has helped us consistently find high-quality candidates who are skilled and a great cultural fit. What sets them apart is their timely communication, attention to detail, and genuine commitment to finding the right people for our team. I highly recommend Prime Source to any organization looking to elevate their hiring strategy.'
+    },
+
+    {
+      id: 2,
+      name: 'Karthik',
+      designation: 'HR Manager',
+      company: 'Acme Fitness',
+      rating: 5,
+      review:
+        'On behalf of Acme Fitness Coimbatore, we take this opportunity to extend our sincere appreciation to Primesource Consulting for their exceptional services and professional support. Your team’s expertise, structured approach, and commitment to excellence have been instrumental in streamlining our operations and contributing significantly to our business growth. The strategic guidance provided by your consultants has added immense value to our organization, enabling us to achieve improved efficiency and better outcomes. We are pleased to recognize Primesource Consulting LLP as a trusted partner in our journey forward and look forward to continuing this association in the years to come.'
+    },
+
+    {
+      id: 3,
+      name: 'Anand Narayanan',
+      designation: 'HR Manager',
+      company: 'Bruhm',
+      rating: 5,
+      review:
+        'As a company specializing in germinating startups, building SaaS solutions, constructing offshore teams via the BOT model, and providing cloud solutions & digital transformation, our ability to deliver for our clients hinges on securing top-tier, niche talent. PrimeSource has been a critical partner in this endeavour. What truly sets PrimeSource apart is their rigorous vetting process. Their team demonstrates a remarkable understanding of both the IT sector’s technical demands and the importance of cultural alignment. This focus ensures they present only qualified candidates who are a strong technical and cultural fit for our specific needs. This precision has resulted in a streamlined hiring process and the successful placement of key team members who have become invaluable assets. Ultimately, it has saved our teams countless hours and consistently led to successful, long-term placements. We have been particularly impressed with PrimeSource’s proactive approach and professionalism. They have truly acted as an extension of our HR team, ensuring a seamless and effective partnership. We highly recommend PrimeSource Consulting to any organization seeking reliable and effective staffing solutions.'
+    }
+  ],
+
+  candidates: [
+  {
+    id: 1,
+    name: 'Sri Viki',
+    designation: '',
+    company: '',
+    rating: 5,
+    review:
+      'Primesource Consulting is a trustworthy recruitment agency. They helped me secure a job in the UK public sector. Their interview process is transparent, and they are very straightforward about the outcome.'
+  },
+
+  {
+    id: 2,
+    name: 'Rudhreesh M',
+    designation: '',
+    company: '',
+    rating: 5,
+    review:
+      'From the initial contact to the final stages of the hiring process, their team was supportive, professional, and transparent. They took the time to understand my skills and career goals, and matched me with a fantastic opportunity. I felt well-prepared and informed throughout the process.'
+  },
+
+  {
+    id: 3,
+    name: 'Jeeva Nalini',
+    designation: '',
+    company: '',
+    rating: 5,
+    review:
+      "I highly recommend this Company to anyone looking for a reliable and effective recruitment service. Their commitment to delivering excellent results is evident, and I'm grateful for their role in helping me secure a great new position."
+  }
+]
+
+};
