@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { fetchJob, safeHtml, jobTypeLabel } from '../jobs-api';
@@ -32,29 +32,49 @@ export default function JobDetails() {
     return () => { cancelled = true; };
   }, [jobId]);
 
-  if (status === 'missing') return <Message title="Job Not Selected" text="Please go back to the Careers page and choose a job." />;
-  if (status === 'loading') return <div className="glass mx-auto max-w-4xl p-8">Loading job details…</div>;
-  if (status === 'notfound') return <Message title="Job Not Found" text="This job doesn't exist or has been removed." />;
-  if (status === 'error') return <Message title="Unable to Load Job" text="Please check your connection and try again." />;
+  if (status === 'missing') return <Message title="Job Not Selected" text="Please return to Careers and choose a job." />;
+  if (status === 'loading') return <div className="glass mx-auto max-w-4xl p-8" role="status">Loading job details…</div>;
+  if (status === 'notfound') return <Message title="Job Not Found" text="This job is unavailable or has been removed." />;
+  if (status === 'error') return <Message title="Unable to Load Job" text="Please check your connection and refresh the page." />;
   if (!job) return null;
 
   const skills = String(job.skillsName ?? '').split(',').map(s => s.trim().replace(/\.$/, '')).filter(Boolean).join(', ');
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="job-application-page mx-auto max-w-4xl">
       <style>{`
-        .job-rich ul { list-style: disc; padding-left: 1.25rem; }
-        .job-rich ol { list-style: decimal; padding-left: 1.25rem; }
-        .job-rich li { margin: .3rem 0; }
-        .job-rich p, .job-rich div { margin: .35rem 0; }
-        .job-rich h4 { margin-top: .9rem; font-weight: 700; color: #fff; }
-        .job-row { display: flex; flex-wrap: wrap; gap: .25rem .6rem; }
-        .job-row dt { font-weight: 700; color: #fff; }
-        .application-modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1rem; overflow-y: auto; background: rgba(0,0,0,.7); }
-        .application-panel { width: 100%; max-width: 680px; max-height: 92dvh; overflow-y: auto; background: #041e22; }
-        .application-panel .field { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; }
-        .application-panel select option { background: white; color: #041e22; }
-        .application-panel input[type=file] { padding: 10px; }
-        @media (max-width: 640px) { .application-modal { padding: 10px; } .application-panel { max-height: 95dvh; } }
+        .job-application-page .job-rich ul { list-style: disc; padding-left: 1.25rem; }
+        .job-application-page .job-rich ol { list-style: decimal; padding-left: 1.25rem; }
+        .job-application-page .job-rich li { margin: .35rem 0; }
+        .job-application-page .job-rich p, .job-application-page .job-rich div { margin: .4rem 0; }
+        .job-application-page .job-rich h4 { margin-top: 1rem; font-weight: 700; color: #fff; }
+        .job-application-page .job-row { display: flex; flex-wrap: wrap; gap: .25rem .6rem; }
+        .job-application-page .job-row dt { font-weight: 700; color: #fff; }
+        .application-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: flex-start; justify-content: center; padding: 18px; overflow-y: auto; background: rgba(0,12,16,.82); backdrop-filter: blur(8px); }
+        .application-panel { width: 100%; max-width: 960px; max-height: none; overflow: visible; margin: auto; background: #061f24; border: 1px solid rgba(120,217,214,.32); border-radius: 22px; box-shadow: 0 30px 90px rgba(0,0,0,.55); color: #fff; font-family: 'Segoe UI', Arial, sans-serif; }
+        .application-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 24px; background: linear-gradient(115deg,#075a55,#168e83); }
+        .application-eyebrow { color: #c7f7ee; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; }
+        .application-header h2 { font-size: clamp(20px,3vw,27px); font-weight: 700; line-height: 1.25; margin-top: 5px; }
+        .application-close { width: 44px; height: 44px; flex-shrink: 0; border: 1px solid rgba(255,255,255,.35); border-radius: 12px; background: rgba(255,255,255,.1); color: #fff; font-size: 20px; }
+        .application-close:hover { background: rgba(255,255,255,.2); }
+        .application-form { display: grid; gap: 12px; padding: 18px 24px 22px; }
+        .application-section { display: grid; gap: 10px; }
+        .application-section-title { font-size: 14px; font-weight: 700; color: #ffc723; letter-spacing: .03em; border-bottom: 1px solid rgba(120,217,214,.18); padding-bottom: 10px; }
+        .application-fields-2 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+        .application-fields-3 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+        .application-form label { display: grid; gap: 7px; min-width: 0; font-size: 13px; font-weight: 600; color: #d8eeee; }
+        .application-form .field { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid #34646b; border-radius: 10px; background: #102f35; color: #fff; font: 14px 'Segoe UI',Arial,sans-serif; }
+        .application-form .field:focus-visible { outline: 2px solid #4deeea; outline-offset: 1px; border-color: #4deeea; }
+        .application-form select option { background: #102f35; color: #fff; }
+        .application-form input[type=file] { padding: 10px; height: auto; }
+        .application-upload { border: 1px dashed #4b8c8b; border-radius: 12px; padding: 15px; background: rgba(77,238,234,.04); }
+        .application-hint { font-size: 12px; font-weight: 400; color: #a7c7ca; }
+        .application-submit { min-height: 44px; border: 0; border-radius: 12px; background: linear-gradient(110deg,#ffc723,#ffdf70); color: #061f24; font: 700 16px 'Segoe UI',Arial,sans-serif; cursor: pointer; transition: transform .2s,box-shadow .2s; }
+        .application-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,199,35,.22); }
+        .application-submit:disabled { opacity: .55; cursor: not-allowed; }
+        .application-error { color: #ffe39c; font-size: 14px; line-height: 1.5; }
+        .application-success { padding: 32px; line-height: 1.7; }
+        @media (max-width: 640px) { .application-modal { padding: 10px; overflow-y: auto; } .application-panel { max-width: 100%; max-height: none; overflow: visible; border-radius: 15px; } .application-header { padding: 18px; } .application-form { padding: 16px; } .application-fields-2,.application-fields-3 { grid-template-columns: 1fr; } }
+        @media (prefers-reduced-motion: reduce) { .application-submit { transition: none; } }
       `}</style>
       <Link href="/career/" className="inline-block py-2 text-soft">← All job openings</Link>
       <article className="glass mt-3 p-6 sm:p-10">
@@ -87,8 +107,10 @@ function ApplyForm({ job, onClose }) {
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
+  const closeButtonRef = useRef(null);
 
   useEffect(() => {
+    closeButtonRef.current?.focus();
     const onKey = e => { if (e.key === 'Escape' && !sending) onClose(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -133,37 +155,46 @@ function ApplyForm({ job, onClose }) {
 
   return (
     <div className="application-modal" role="presentation" onClick={() => { if (!sending) onClose(); }}>
-      <div className="glass application-panel p-6 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="apply-title" onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between gap-4">
-          <h2 id="apply-title" className="text-2xl font-bold">Apply: {String(job.jobName ?? '').trim()}</h2>
-          <button type="button" aria-label="Close application form" onClick={onClose} disabled={sending} className="min-h-11 rounded-lg border border-aqua/25 px-4 py-2 text-sm">✕</button>
+      <div className="application-panel" role="dialog" aria-modal="true" aria-labelledby="apply-title" onClick={e => e.stopPropagation()}>
+        <div className="application-header">
+          <div><p className="application-eyebrow">PrimeSource careers · Application</p><h2 id="apply-title">Apply: {String(job.jobName ?? '').trim()}</h2></div>
+          <button ref={closeButtonRef} type="button" aria-label="Close application form" onClick={onClose} disabled={sending} className="application-close">✕</button>
         </div>
         {done ? (
-          <div className="mt-6"><p className="text-soft">Application submitted successfully. We'll contact you shortly.</p><Link href="/career/" className="button mt-6">Back to all jobs</Link></div>
+          <div className="application-success"><h3 className="text-xl font-bold">Application submitted</h3><p className="mt-3 text-soft">Your application was accepted by the service. We'll contact you shortly.</p><Link href="/career/" className="button mt-6">Back to all jobs</Link></div>
         ) : (
-          <form onSubmit={submit} className="mt-6 grid gap-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="grid gap-2">Full Name<input className="field" name="applierName" autoComplete="name" value={form.applierName} onChange={change} required /></label>
-              <label className="grid gap-2">Email<input className="field" type="email" name="email" autoComplete="email" value={form.email} onChange={change} required /></label>
-            </div>
-            <label className="grid gap-2">Phone Number<input className="field" type="tel" name="phoneNumber" autoComplete="tel" value={form.phoneNumber} onChange={change} required /></label>
-            <label className="grid gap-2">Currently Working?<select className="field" name="currentlyWorking" value={form.currentlyWorking} onChange={change} required><option value="">Select</option><option value="NO">No</option><option value="YES">Yes</option></select></label>
-            {form.currentlyWorking === 'YES' && (
-              <div className="grid gap-4 sm:grid-cols-3">
-                <label className="grid gap-2">Current CTC (LPA)<input className="field" type="number" min="0" step="0.1" name="currentCtc" value={form.currentCtc} onChange={change} required /></label>
-                <label className="grid gap-2">Company Name<input className="field" name="workingCompanyName" value={form.workingCompanyName} onChange={change} required /></label>
-                <label className="grid gap-2">Current Role<input className="field" name="workRole" value={form.workRole} onChange={change} required /></label>
+          <form onSubmit={submit} className="application-form">
+            <div className="application-section">
+              <h3 className="application-section-title">01 · Personal information</h3>
+              <div className="application-fields-2">
+                <label>Full name<input className="field" name="applierName" autoComplete="name" placeholder="Your full name" value={form.applierName} onChange={change} required /></label>
+                <label>Email address<input className="field" type="email" name="email" autoComplete="email" placeholder="name@example.com" value={form.email} onChange={change} required /></label>
               </div>
-            )}
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="grid gap-2">Total Experience (Years)<input className="field" type="number" min="0" step="0.1" name="experience" value={form.experience} onChange={change} required /></label>
-              <label className="grid gap-2">Current Location<input className="field" name="currentLocation" value={form.currentLocation} onChange={change} required /></label>
+              <label>Phone number<input className="field" type="tel" name="phoneNumber" autoComplete="tel" placeholder="Phone number" value={form.phoneNumber} onChange={change} required /></label>
             </div>
-            <label className="grid gap-2">Skills (comma separated)<input className="field" name="skills" value={form.skills} onChange={change} required /></label>
-            <label className="grid gap-2">Résumé (PDF only)<input className="field" type="file" name="resume" accept=".pdf,application/pdf" onChange={change} required /></label>
-            {error && <p role="alert" className="text-gold">{error}</p>}
-            <button type="submit" className="button w-full" disabled={sending || !jobCode}>{sending ? 'Submitting…' : 'Submit Application'}</button>
-            {!jobCode && <p className="text-sm text-soft">Online submission is unavailable for this job because a valid application code has not been confirmed.</p>}
+            <div className="application-section">
+              <h3 className="application-section-title">02 · Professional details</h3>
+              <label>Currently working?<select className="field" name="currentlyWorking" value={form.currentlyWorking} onChange={change} required><option value="">Select an option</option><option value="NO">No</option><option value="YES">Yes</option></select></label>
+              {form.currentlyWorking === 'YES' && (
+                <div className="application-fields-3">
+                  <label>Current CTC (LPA)<input className="field" type="number" min="0" step="0.1" name="currentCtc" value={form.currentCtc} onChange={change} required /></label>
+                  <label>Company name<input className="field" name="workingCompanyName" value={form.workingCompanyName} onChange={change} required /></label>
+                  <label>Current role<input className="field" name="workRole" value={form.workRole} onChange={change} required /></label>
+                </div>
+              )}
+              <div className="application-fields-2">
+                <label>Total experience (years)<input className="field" type="number" min="0" step="0.1" name="experience" value={form.experience} onChange={change} required /></label>
+                <label>Current location<input className="field" name="currentLocation" placeholder="City, State" value={form.currentLocation} onChange={change} required /></label>
+              </div>
+              <label>Skills (comma separated)<input className="field" name="skills" placeholder="e.g. AutoCAD, Project Management" value={form.skills} onChange={change} required /></label>
+            </div>
+            <div className="application-section">
+              <h3 className="application-section-title">03 · Résumé</h3>
+              <label className="application-upload">Upload your résumé (PDF only)<input className="field" type="file" name="resume" accept=".pdf,application/pdf" onChange={change} required /><span className="application-hint">Choose a PDF document to attach to your application.</span></label>
+            </div>
+            {error && <p role="alert" className="application-error">{error}</p>}
+            <button type="submit" className="application-submit" disabled={sending || !jobCode}>{sending ? 'Submitting…' : 'Submit Application →'}</button>
+            {!jobCode && <p className="application-hint">Online submission is unavailable for this job because a valid application code has not been confirmed.</p>}
           </form>
         )}
       </div>
