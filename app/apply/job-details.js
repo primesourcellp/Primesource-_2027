@@ -125,7 +125,7 @@ function ApplyForm({ job, onClose }) {
     e.preventDefault();
     if (!jobCode) { setError('This job does not have a verified application code.'); return; }
     if (!form.resume || form.resume.type !== 'application/pdf' || !form.resume.name.toLowerCase().endsWith('.pdf')) {
-      setError('Please upload a PDF résumé.'); return;
+      setError('Please upload a PDF resume.'); return;
     }
     setSending(true);
     setError('');
@@ -189,8 +189,8 @@ function ApplyForm({ job, onClose }) {
               <label>Skills (comma separated)<input className="field" name="skills" placeholder="e.g. AutoCAD, Project Management" value={form.skills} onChange={change} required /></label>
             </div>
             <div className="application-section">
-              <h3 className="application-section-title">03 · Résumé</h3>
-              <label className="application-upload">Upload your résumé (PDF only)<input className="field" type="file" name="resume" accept=".pdf,application/pdf" onChange={change} required /><span className="application-hint">Choose a PDF document to attach to your application.</span></label>
+              <h3 className="application-section-title">03 · Resume</h3>
+              <label className="application-upload">Upload your resume (PDF only)<input className="field" type="file" name="resume" accept=".pdf,application/pdf" onChange={change} required /><span className="application-hint">Choose a PDF document to attach to your application.</span></label>
             </div>
             {error && <p role="alert" className="application-error">{error}</p>}
             <button type="submit" className="application-submit" disabled={sending || !jobCode}>{sending ? 'Submitting…' : 'Submit Application →'}</button>
