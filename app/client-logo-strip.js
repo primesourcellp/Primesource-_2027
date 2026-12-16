@@ -16,7 +16,7 @@ const clientBrands = [
   {
     name: 'JKB Power Edge Academy',
     logo: '/images/clients/jkb-logo.png',
-    website: 'https://www.jkbpoweredgeacademy.com/'
+    website: 'https://jkbacademy.com/'
   },
   {
     name: 'Intellects',
