@@ -28,7 +28,63 @@ export const testimonials = {
       rating: 5,
       review:
         'As a company specializing in germinating startups, building SaaS solutions, constructing offshore teams via the BOT model, and providing cloud solutions & digital transformation, our ability to deliver for our clients hinges on securing top-tier, niche talent. PrimeSource has been a critical partner in this endeavour. What truly sets PrimeSource apart is their rigorous vetting process. Their team demonstrates a remarkable understanding of both the IT sector’s technical demands and the importance of cultural alignment. This focus ensures they present only qualified candidates who are a strong technical and cultural fit for our specific needs. This precision has resulted in a streamlined hiring process and the successful placement of key team members who have become invaluable assets. Ultimately, it has saved our teams countless hours and consistently led to successful, long-term placements. We have been particularly impressed with PrimeSource’s proactive approach and professionalism. They have truly acted as an extension of our HR team, ensuring a seamless and effective partnership. We highly recommend PrimeSource Consulting to any organization seeking reliable and effective staffing solutions.'
+    },
+    {
+      id: 4,
+      name: 'Badhri Chellappa',
+      designation: '',
+      company: '',
+      rating: 5,
+      review: `Excellent Work, Exceptional Service!
+
+We had a wonderful experience working with the team on developing the Galent Bioscience website.
+
+From understanding our requirements to delivering the finished website, the entire process was seamless. The team was precise, quick, highly responsive, and meticulous in their execution.
+
+What impressed us most was their ability to translate our vision into a professional website with remarkable efficiency and attention to detail.
+
+The quality of their work, commitment to timelines, and dedication to getting everything right truly stood out.
+
+A job exceptionally well done! I would highly recommend their services to anyone looking for a reliable, talented, and professional web development team`
+    },
+    {
+      id: 5,
+      name: 'Balaji Chellappa',
+      designation: '',
+      company: '',
+      rating: 5,
+      review:`Primesource Consulting LLP gave me an experience for the first time to understand that a professional website can be developed in just 2 days..... doing all necessary corrections instantaneously and not even giving me a chance to change or to correct the pictures they used and the colour they arrived at my web pages based on my corporate colour by themselves.
+
+This proves how meticulous, hardworking they are. The professional approach and time bound actions are really worth their service to be called one of the best. I congratulate each and every one in their team and wish them sore greater heights in the future.`
+    },
+    
+    {
+      id: 6,
+      name: 'Aravind Yadav',
+      designation: '',
+      company: '',
+      rating: 5,
+      review: `I had an excellent experience with Prime Source LLC throughout the hiring and onboarding process. From the very first interaction, the team was incredibly professional, transparent, and supportive. They kept me updated at every stage of the hiring process and made sure all my questions were answered clearly.
+
+What truly stood out was the smooth onboarding phase. The HR team guided me step-by-step, ensured all documentation was handled efficiently, and made the transition into my new role completely stress-free. Their communication, responsiveness, and willingness to help made a huge difference.
+
+I genuinely appreciate the effort and care they put into the entire process. Highly recommended for anyone looking for a reliable and supportive company to work with!`
+
+    },
+    {
+      id: 7,
+      name: 'Karthik rajaguru',
+      designation: '',
+      company: '',
+      rating: 5,
+      review: 'Good Organization'
+
     }
+    
+
+
+
+  
   ],
 
   candidates: [
