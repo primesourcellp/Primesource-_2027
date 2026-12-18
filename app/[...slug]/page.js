@@ -9,7 +9,8 @@ import {developmentContent} from '../development-content';
 import {workforceContent} from '../workforce-content';
 import {serviceDescriptions} from '../service-descriptions';
 import {Frame,Hero,Section,Photo} from '../ui';
-import {JobBoard,Reviews,Enquiry} from '../interactive';
+import {JobBoard,Reviews} from '../interactive';
+import {Enquiry} from '../enquiry';
 
 const pages={
   about:'About',
