@@ -2,3 +2,9 @@ node_modules/
 .next/
 out/
 *.tsbuildinfo
+
+# Secrets: never commit these
+mail-config.php
+.env
+.env.local
+.env*.local

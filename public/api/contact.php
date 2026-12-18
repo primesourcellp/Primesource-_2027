@@ -5,9 +5,10 @@ ini_set('display_errors', '0'); // warnings must not break the JSON reply
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
-/* CORS: only needed for local development (Next on :3000, PHP on :8000) */
+/* CORS: only needed for local development (Next on :3000 or :3001, PHP on :8000) */
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if (in_array($origin, ['http://localhost:3000', 'http://127.0.0.1:3000'], true)) {
+$devOrigins = ['http://localhost:3000', 'http://127.0.0.1:3000', 'http://localhost:3001', 'http://127.0.0.1:3001'];
+if (in_array($origin, $devOrigins, true)) {
     header('Access-Control-Allow-Origin: ' . $origin);
     header('Vary: Origin');
 }
@@ -76,16 +77,34 @@ if (!is_file($configFile)) {
 }
 $config = require $configFile;
 
-/* ---------- Rate limit: 5 enquiries per IP per 10 minutes ---------- */
-$rateFile = sys_get_temp_dir() . '/contact_' . hash('sha256', $_SERVER['REMOTE_ADDR'] ?? '');
-$handle = @fopen($rateFile, 'c+');
-if ($handle) {
+foreach (['AZURE_TENANT_ID', 'AZURE_CLIENT_ID', 'AZURE_CLIENT_SECRET', 'AZURE_SENDER_EMAIL', 'CONTACT_TO_EMAIL'] as $key) {
+    if (!is_array($config) || empty($config[$key]) || str_contains((string) $config[$key], 'XXXX')) {
+        error_log("Contact form: mail-config.php is missing a value for $key");
+        respond(500, false, 'The form is not available right now. Please email us directly.');
+    }
+}
+if (!function_exists('curl_init')) {
+    error_log('Contact form: the PHP curl extension is not enabled (php.ini: extension=curl)');
+    respond(500, false, 'The form is not available right now. Please email us directly.');
+}
+
+/* ---------- Rate limits ----------
+   - 5 enquiries per visitor (IP) per 10 minutes
+   - 3 auto-replies per email address per day, so the form can't be used
+     to flood someone else's inbox with our confirmation emails */
+function rateLimited(string $key, int $max, int $seconds): bool
+{
+    $file = sys_get_temp_dir() . '/contact_' . hash('sha256', $key);
+    $handle = @fopen($file, 'c+');
+    if (!$handle) {
+        return false;
+    }
     flock($handle, LOCK_EX);
     $hits = json_decode((string) stream_get_contents($handle), true) ?: [];
-    $hits = array_values(array_filter($hits, function ($time) {
-        return $time > time() - 600;
+    $hits = array_values(array_filter($hits, function ($time) use ($seconds) {
+        return $time > time() - $seconds;
     }));
-    $blocked = count($hits) >= 5;
+    $blocked = count($hits) >= $max;
     if (!$blocked) {
         $hits[] = time();
     }
@@ -93,9 +112,14 @@ if ($handle) {
     rewind($handle);
     fwrite($handle, json_encode($hits));
     fclose($handle);
-    if ($blocked) {
-        respond(429, false, 'Too many requests. Please try again in a few minutes.');
-    }
+    return $blocked;
+}
+
+if (rateLimited('ip:' . ($_SERVER['REMOTE_ADDR'] ?? ''), 5, 600)) {
+    respond(429, false, 'Too many requests. Please try again in a few minutes.');
+}
+if (rateLimited('to:' . strtolower($email), 3, 86400)) {
+    respond(429, false, 'We have already received enquiries from this email today. Our team will be in touch soon.');
 }
 
 /* ---------- Email via Microsoft Graph ---------- */
